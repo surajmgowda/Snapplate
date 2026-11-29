@@ -1,7 +1,107 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:10:22.450Z",
+  "updatedAt": "2026-11-29T09:11:12.216Z",
   "recipes": [
+    {
+      "name": "Chicken Chukauni",
+      "cuisine": "Everyday",
+      "mealType": "Lunch",
+      "isNonVeg": true,
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "8g",
+        "fat": "18g",
+        "kcal": 320,
+        "protein": "30g"
+      },
+      "ingredients": [
+        {
+          "item": "Boneless chicken thigh",
+          "amount": "400g"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Black pepper",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Kashmiri chili powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Turmeric powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Oil spray",
+          "amount": "1 spray"
+        },
+        {
+          "item": "Small red onion",
+          "amount": "1"
+        },
+        {
+          "item": "Green chilies",
+          "amount": "2"
+        },
+        {
+          "item": "Fresh coriander leaves",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Greek yogurt",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Garlic paste",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Sugar",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Mustard oil",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Paprika powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Mustard seeds",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Fenugreek seeds",
+          "amount": "1/2 tsp"
+        }
+      ],
+      "steps": [
+        "Marinate chicken cubes with ginger-garlic paste, salt, pepper, Kashmiri chili powder, 1/2 tsp turmeric, and lemon juice for 10-15 minutes.",
+        "Pan-fry chicken in a lightly oiled pan over medium-high heat until golden brown, then transfer to a bowl.",
+        "Mix sliced onion, chopped chilies, and half of the chopped coriander into the cooked chicken bowl and set aside.",
+        "Whisk Greek yogurt with garlic paste, 1/2 tsp salt, and sugar in a separate bowl until smooth.",
+        "Heat mustard oil until smoking hot, turn off heat, and add mustard seeds, fenugreek seeds, 1/2 tsp turmeric, and paprika.",
+        "Pour the hot tadka into the yogurt mixture and swirl gently to create streaks.",
+        "Combine the spiced yogurt mixture with the chicken mix, garnish with remaining coriander, and serve."
+      ],
+      "id": 1795943469988,
+      "favorite": false
+    },
     {
       "name": "Easy Pan Tandoori Chicken",
       "cuisine": "North Indian",
