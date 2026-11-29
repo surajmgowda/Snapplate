@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:44.645Z",
+  "updatedAt": "2026-11-29T13:19:55.831Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -24964,7 +24964,7 @@
       "item": "Oil (Assembly)",
       "amount": "1 tbsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.4116,
@@ -24993,27 +24993,6 @@
       "amount": "2 nos.",
       "fromRecipe": "Dragon Chicken (3 srv)",
       "checked": true
-    },
-    {
-      "id": 1795958344632.8452,
-      "item": "Red Bell Pepper",
-      "amount": "1/2 nos.",
-      "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795958344632.057,
-      "item": "Yellow Bell Pepper",
-      "amount": "1/2 nos.",
-      "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795958344632.4104,
-      "item": "Green Capsicum",
-      "amount": "1/2 nos.",
-      "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
     },
     {
       "id": 1795958344632.6082,
