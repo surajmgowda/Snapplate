@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:08:52.859Z",
+  "updatedAt": "2026-11-29T12:09:02.988Z",
   "recipes": [
     {
       "id": 1795953971596,
@@ -15955,7 +15955,7 @@
       "item": "Ginger-Garlic Paste",
       "amount": "1 tablespoon",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.2397,
@@ -15969,21 +15969,21 @@
       "item": "Turmeric Powder",
       "amount": "0.5 teaspoon",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.7136,
       "item": "Red Chili Powder",
       "amount": "1 teaspoon",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.164,
       "item": "Garam Masala",
       "amount": "0.5 teaspoon",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.9187,
