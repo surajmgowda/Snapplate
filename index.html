@@ -40,7 +40,7 @@
     }
   </style>
 </head>
-<body class="bg-amber-50/50 dark:bg-stone-950 text-stone-800 dark:text-stone-100 min-h-screen pb-24 transition-colors duration-200">
+<body class="bg-[#FAF7F2] dark:bg-[#121110] text-stone-800 dark:text-stone-100 min-h-screen pb-24 transition-colors duration-200">
 
   <!-- TOP STICKY APP BAR (with Android edge-to-edge safe-area padding) -->
   <header style="padding-top: max(env(safe-area-inset-top, 0px), 10px);" class="sticky top-0 z-30 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
@@ -512,6 +512,28 @@
       </button>
     </div>
   </nav>
+
+  <!-- FULL-SCREEN RECIPE DETAIL VIEW (opens when tapping any recipe card) -->
+  <div id="recipe-detail-view" class="hidden fixed inset-0 z-40 bg-[#FAF7F2] dark:bg-[#121110] overflow-y-auto">
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 10px);" class="sticky top-0 z-20 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+      <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <button id="btn-detail-back" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 px-3 py-2 text-xs font-bold text-stone-800 dark:text-stone-100 hover:bg-stone-200 dark:hover:bg-stone-700 transition cursor-pointer">
+          ← Back
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-detail-fav" type="button" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-base transition cursor-pointer">♡</button>
+          <button id="btn-detail-edit" type="button" class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-2 text-xs font-semibold text-stone-700 dark:text-stone-200 cursor-pointer">Edit</button>
+          <button id="btn-detail-share" type="button" class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-2 text-xs font-semibold text-stone-700 dark:text-stone-200 cursor-pointer">Share</button>
+          <button id="btn-detail-print" type="button" class="hidden sm:inline-flex rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-2 text-xs font-semibold text-stone-700 dark:text-stone-200 cursor-pointer">Print</button>
+          <button id="btn-detail-delete" type="button" class="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/40 px-2.5 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="recipe-detail-body" class="max-w-3xl mx-auto px-4 py-5 pb-20 space-y-5">
+      <!-- JavaScript renders full recipe detail page here -->
+    </div>
+  </div>
 
   <!-- ADD MANUAL RECIPE MODAL -->
   <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
@@ -1258,6 +1280,8 @@
     let toastTimer = null;
     let confirmResetArmed = false;
 
+    let activeDetailRecipeId = null;
+    let lastBackPressAt = 0;
     const expandedRecipeIds = new Set();
     const customServingsById = {};
     const completedStepsByRecipe = {};
@@ -1283,6 +1307,14 @@
     const dietFilterBar = document.getElementById("diet-filter-bar");
     const btnFilterQuick = document.getElementById("btn-filter-quick");
     const btnFilterFavorites = document.getElementById("btn-filter-favorites");
+    const recipeDetailView = document.getElementById("recipe-detail-view");
+    const recipeDetailBody = document.getElementById("recipe-detail-body");
+    const btnDetailBack = document.getElementById("btn-detail-back");
+    const btnDetailFav = document.getElementById("btn-detail-fav");
+    const btnDetailEdit = document.getElementById("btn-detail-edit");
+    const btnDetailShare = document.getElementById("btn-detail-share");
+    const btnDetailPrint = document.getElementById("btn-detail-print");
+    const btnDetailDelete = document.getElementById("btn-detail-delete");
     const recipeList = document.getElementById("recipe-list");
     const recipeCount = document.getElementById("recipe-count");
     const loadMoreWrap = document.getElementById("load-more-wrap");
@@ -1469,8 +1501,58 @@
     let ptrRefreshing = false;
 
     function isAnyModalOpen() {
-      return [manualModal, editModal, cookModal, shareModal, backupModal].some((m) => !m.classList.contains("hidden"));
+      return [recipeDetailView, manualModal, editModal, cookModal, shareModal, backupModal].some((m) => !m.classList.contains("hidden"));
     }
+
+    // --- ANDROID SWIPE-BACK & BROWSER BACK HANDLER (prevents accidental app exit!) ---
+    function handleBackNavigation() {
+      if (!cookModal.classList.contains("hidden")) { closeCookMode(); return true; }
+      if (!editModal.classList.contains("hidden")) { closeEditModal(); return true; }
+      if (!manualModal.classList.contains("hidden")) { closeManualModal(); return true; }
+      if (!shareModal.classList.contains("hidden")) { shareModal.classList.add("hidden"); return true; }
+      if (!backupModal.classList.contains("hidden")) { closeBackupModal(); return true; }
+      if (!recipeDetailView.classList.contains("hidden")) { closeRecipeDetail(); return true; }
+      if (activeView !== "recipes") { switchView("recipes"); return true; }
+      return false;
+    }
+
+    // Seed initial history sentinel so first back-swipe is intercepted instead of closing app
+    try {
+      history.replaceState({ snapPlate: "root" }, "");
+      history.pushState({ snapPlate: "home" }, "");
+    } catch (e) {}
+
+    window.addEventListener("popstate", () => {
+      const handled = handleBackNavigation();
+      if (handled) {
+        pushNavHistory("stay");
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackPressAt < 2000) {
+        // User swiped back twice within 2s -> allow exit
+        return;
+      }
+      lastBackPressAt = now;
+      pushNavHistory("home");
+      showToast("Swipe back again to exit SnapPlate");
+    });
+
+    // Also hook native Capacitor Android back button if @capacitor/app plugin is installed
+    try {
+      if (window.Capacitor?.Plugins?.App?.addListener) {
+        window.Capacitor.Plugins.App.addListener("backButton", () => {
+          if (handleBackNavigation()) return;
+          const now = Date.now();
+          if (now - lastBackPressAt < 2000) {
+            window.Capacitor.Plugins.App.exitApp();
+          } else {
+            lastBackPressAt = now;
+            showToast("Swipe back again to exit SnapPlate");
+          }
+        });
+      }
+    } catch (e) {}
 
     async function runPullRefresh() {
       if (ptrRefreshing) return;
@@ -1548,7 +1630,12 @@
 
     bottomNav.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-nav]");
-      if (btn) switchView(btn.getAttribute("data-nav"));
+      if (!btn) return;
+      const target = btn.getAttribute("data-nav");
+      if (target !== activeView) {
+        if (target !== "recipes") pushNavHistory(target);
+        switchView(target);
+      }
     });
 
     // --- QUANTITY SCALING ---
@@ -2154,13 +2241,11 @@
       searchQuery = pick.name;
       searchInput.value = pick.name;
       visibleLimit = 24;
-      expandedRecipeIds.add(pick.id);
-      renderRecipes();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      openRecipeDetail(pick.id);
       showToast(`🎲 Surprise pick: ${pick.name}!`);
     });
 
-    btnOpenManual.addEventListener("click", () => { manualModal.classList.remove("hidden"); dishNameInput.focus(); });
+    btnOpenManual.addEventListener("click", () => { pushNavHistory("manual"); manualModal.classList.remove("hidden"); dishNameInput.focus(); });
     btnCloseManual.addEventListener("click", closeManualModal);
     btnCancelManual.addEventListener("click", closeManualModal);
     manualModal.addEventListener("click", (e) => { if (e.target === manualModal) closeManualModal(); });
@@ -2273,168 +2358,355 @@
 
       recipeList.innerHTML = visible.map((recipe) => {
         const style = mealStyles[recipe.mealType] || mealStyles.Dinner;
-        const isExpanded = expandedRecipeIds.has(recipe.id);
-        const base = getBaseServings(recipe.servings);
-        const current = customServingsById[recipe.id] || base;
-        const isScaled = current !== base;
         const totalMin = getTotalMinutes(recipe);
         const nut = estimateNutrition(recipe);
-        const doneSet = completedStepsByRecipe[recipe.id] || new Set();
-        const swapInfo = activeSwapByRecipe[recipe.id] || null;
-
-        const pills = recipe.ingredients.slice(0, 5).map((i) => `<li class="text-[11px] bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 px-2 py-0.5 rounded-md">${escapeHtml(i.item)}</li>`).join("");
-        const moreCount = recipe.ingredients.length > 5 ? `<li class="text-[11px] text-stone-400 px-1 py-0.5">+${recipe.ingredients.length - 5} more</li>` : "";
-
-        const chartRows = recipe.ingredients.map((ing) => {
-          const canMake = isMasalaOrSubRecipe(ing.item, recipe.id);
-          return `
-            <tr data-swap-recipe="${recipe.id}" data-swap-item="${escapeHtml(ing.item)}" class="hover:bg-amber-50/70 dark:hover:bg-stone-800 cursor-pointer transition" title="Tap for homemade recipe or substitute">
-              <td class="px-3 py-1.5 font-medium text-stone-800 dark:text-stone-100">
-                ${escapeHtml(ing.item)}
-                ${canMake ? `<span class="ml-1 inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">Make it</span>` : `<span class="text-[10px] text-amber-600 dark:text-amber-400">⇄</span>`}
-              </td>
-              <td class="px-3 py-1.5 ${isScaled ? "text-amber-700 dark:text-amber-400 font-semibold" : "text-stone-500 dark:text-stone-400"}">${escapeHtml(scaleAmount(ing.amount, base, current))}</td>
-            </tr>
-          `;
-        }).join("");
-
-        const stepsHtml = recipe.steps.map((step, idx) => {
-          const done = doneSet.has(idx);
-          return `
-            <li data-step-recipe="${recipe.id}" data-step-idx="${idx}" class="flex items-start gap-2 rounded-xl border p-2 cursor-pointer transition ${done ? "bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800" : "bg-stone-50/70 dark:bg-stone-800/60 border-stone-200/80 dark:border-stone-700"}">
-              <span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${done ? "bg-emerald-600 text-white" : "bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300"}">${done ? "✓" : `S${idx + 1}`}</span>
-              <span class="text-xs leading-relaxed ${done ? "line-through text-stone-400" : "text-stone-700 dark:text-stone-200"}">${escapeHtml(step)}</span>
-            </li>
-          `;
-        }).join("");
+        const previewIngs = recipe.ingredients.slice(0, 3).map((i) => i.item).join(" • ");
+        const stars = recipe.rating ? `<span class="text-[11px] font-bold text-amber-500">★ ${recipe.rating}</span>` : "";
 
         return `
-          <article class="bg-white dark:bg-stone-900 rounded-2xl shadow-xs border border-stone-200/80 dark:border-stone-800 overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+          <article
+            data-open-recipe="${recipe.id}"
+            class="group bg-white dark:bg-stone-900 rounded-2xl shadow-xs border border-stone-200/80 dark:border-stone-800 overflow-hidden hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 active:scale-[0.99] transition cursor-pointer flex flex-col justify-between"
+          >
             <div class="h-1.5 w-full bg-gradient-to-r ${style.bar}"></div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3.5">
-              <div>
-                <div class="flex items-start justify-between gap-2 mb-2">
-                  <div class="flex items-start gap-2 min-w-0">
-                    <span title="${recipe.isNonVeg ? "Non-Veg" : "Veg"}" class="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ${recipe.isNonVeg ? "bg-rose-600" : "bg-emerald-600"}"></span>
-                    <div class="min-w-0">
-                      <h3 class="text-base font-bold text-stone-900 dark:text-white leading-snug">${escapeHtml(recipe.name)}</h3>
-                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${style.badge}">${escapeHtml(recipe.mealType)}</span>
-                        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${escapeHtml(recipe.cuisine || "Everyday")}</span>
-                        <span class="text-[10px] font-medium text-stone-500 dark:text-stone-400">⏱ ${totalMin}m • 🔥 ${escapeHtml(nut.kcal)} kcal</span>
-                      </div>
-                    </div>
+            <div class="p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span title="${recipe.isNonVeg ? "Non-Veg" : "Veg"}" class="w-2.5 h-2.5 rounded-full shrink-0 ${recipe.isNonVeg ? "bg-rose-600" : "bg-emerald-600"}"></span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${style.badge}">${escapeHtml(recipe.mealType)}</span>
+                    <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${escapeHtml(recipe.cuisine || "Everyday")}</span>
+                    ${stars}
                   </div>
-                  <button type="button" data-fav-id="${recipe.id}" class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-sm cursor-pointer ${recipe.favorite ? "bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400" : "bg-stone-100 dark:bg-stone-800 text-stone-400 hover:text-rose-500"}">${recipe.favorite ? "♥" : "♡"}</button>
+                  <h3 class="text-base font-bold text-stone-900 dark:text-white leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-400 transition">${escapeHtml(recipe.name)}</h3>
                 </div>
-
-                <ul class="flex flex-wrap gap-1 ${isExpanded ? "hidden" : ""}">${pills}${moreCount}</ul>
-
-                ${isExpanded ? `
-                  <div class="mt-3 space-y-3 pt-3 border-t border-stone-100 dark:border-stone-800">
-                    <!-- Macros -->
-                    <div class="grid grid-cols-4 gap-1.5 text-center">
-                      <div class="rounded-lg bg-stone-50 dark:bg-stone-800 py-1"><p class="text-[10px] text-stone-400">Cal/srv</p><p class="text-xs font-bold text-stone-800 dark:text-white">${escapeHtml(nut.kcal)}</p></div>
-                      <div class="rounded-lg bg-stone-50 dark:bg-stone-800 py-1"><p class="text-[10px] text-stone-400">Protein</p><p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(nut.protein)}</p></div>
-                      <div class="rounded-lg bg-stone-50 dark:bg-stone-800 py-1"><p class="text-[10px] text-stone-400">Carbs</p><p class="text-xs font-bold text-amber-600 dark:text-amber-400">${escapeHtml(nut.carbs)}</p></div>
-                      <div class="rounded-lg bg-stone-50 dark:bg-stone-800 py-1"><p class="text-[10px] text-stone-400">Fat</p><p class="text-xs font-bold text-rose-600 dark:text-rose-400">${escapeHtml(nut.fat)}</p></div>
-                    </div>
-
-                    <!-- Serving Scaler -->
-                    <div class="flex items-center justify-between rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900 px-3 py-1.5">
-                      <span class="text-xs font-semibold text-amber-900 dark:text-amber-300">Servings</span>
-                      <div class="flex items-center gap-1.5">
-                        <button type="button" data-scale-id="${recipe.id}" data-scale-delta="-1" class="w-6 h-6 rounded-lg bg-white dark:bg-stone-800 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-bold text-xs cursor-pointer">−</button>
-                        <span class="text-xs font-bold text-stone-900 dark:text-white min-w-[1.25rem] text-center">${current}</span>
-                        <button type="button" data-scale-id="${recipe.id}" data-scale-delta="1" class="w-6 h-6 rounded-lg bg-white dark:bg-stone-800 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-bold text-xs cursor-pointer">+</button>
-                        ${isScaled ? `<button type="button" data-scale-reset="${recipe.id}" class="ml-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">Reset</button>` : ""}
-                      </div>
-                    </div>
-
-                    <!-- Ingredients Table (tap any row for quick swap!) -->
-                    <div>
-                      <p class="text-[10px] text-stone-400 mb-1">Tap any ingredient for a kitchen swap—or tap <strong>Make it</strong> for homemade masala/sauce recipes</p>
-                      <div class="overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
-                        <table class="w-full text-left text-xs">
-                          <thead class="bg-stone-50 dark:bg-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[10px]">
-                            <tr><th class="px-3 py-1.5 font-semibold">Ingredient</th><th class="px-3 py-1.5 font-semibold">${isScaled ? "Scaled" : "Amount"}</th></tr>
-                          </thead>
-                          <tbody class="divide-y divide-stone-100 dark:divide-stone-800">${chartRows}</tbody>
-                        </table>
-                      </div>
-                      ${swapInfo ? `
-                        <div class="mt-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 p-3 space-y-2 text-xs text-amber-950 dark:text-amber-100">
-                          ${swapInfo.masala ? `
-                            <div>
-                              <p class="font-bold text-amber-800 dark:text-amber-300">🧪 ${escapeHtml(swapInfo.masala.title)}</p>
-                              <p class="mt-1"><strong class="text-stone-700 dark:text-stone-200">Ingredients:</strong> ${escapeHtml(swapInfo.masala.ingredients)}</p>
-                              <p class="mt-1"><strong class="text-stone-700 dark:text-stone-200">How to make:</strong> ${escapeHtml(swapInfo.masala.steps)}</p>
-                            </div>
-                          ` : ""}
-                          ${swapInfo.linkedRecipe ? `
-                            <div class="flex items-center justify-between gap-2 pt-1">
-                              <span>We have the full recipe for <strong>${escapeHtml(swapInfo.linkedRecipe.name)}</strong>!</span>
-                              <button type="button" data-jump-recipe="${swapInfo.linkedRecipe.id}" class="shrink-0 rounded-lg bg-amber-600 text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer">Open Recipe →</button>
-                            </div>
-                          ` : ""}
-                          ${(!swapInfo.masala && !swapInfo.linkedRecipe && swapInfo.canAskAi) ? `
-                            <div class="flex items-center justify-between gap-2">
-                              <span>Need the homemade recipe for <strong>${escapeHtml(swapInfo.item)}</strong>?</span>
-                              <button type="button" data-ai-make-item="${escapeHtml(swapInfo.item)}" class="shrink-0 rounded-lg bg-amber-600 text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer">✨ Prepare Recipe</button>
-                            </div>
-                          ` : ""}
-                          <p class="text-[11px] text-amber-900/80 dark:text-amber-200/80 pt-1 border-t border-amber-200/70 dark:border-amber-800/70"><strong>Quick Swap:</strong> ${escapeHtml(swapInfo.swap)}</p>
-                        </div>
-                      ` : ""}
-                    </div>
-
-                    <!-- Stepwise Preparation -->
-                    <div>
-                      <div class="flex items-center justify-between mb-1.5">
-                        <p class="text-[11px] font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">Stepwise Steps</p>
-                        <div class="flex items-center gap-2">
-                          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(recipe.name + ' recipe')}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline">▶ Watch Video</a>
-                          <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${doneSet.size}/${recipe.steps.length} done</span>
-                        </div>
-                      </div>
-                      <ol class="space-y-1.5">${stepsHtml}</ol>
-                    </div>
-
-                    <!-- Personal Rating & Kitchen Notes -->
-                    <div class="rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700 p-2.5 space-y-2">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-semibold text-stone-600 dark:text-stone-300">My Rating &amp; Notes</span>
-                        <div class="flex items-center gap-0.5">
-                          ${[1, 2, 3, 4, 5].map((star) => `<button type="button" data-rate-id="${recipe.id}" data-rate-val="${star}" class="text-sm leading-none px-0.5 cursor-pointer ${(recipe.rating || 0) >= star ? "text-amber-500" : "text-stone-300 dark:text-stone-600"}">★</button>`).join("")}
-                        </div>
-                      </div>
-                      <div class="flex gap-1.5">
-                        <input type="text" data-note-input="${recipe.id}" value="${escapeHtml(recipe.note || "")}" placeholder="Add a cooking tweak (e.g. less spicy next time)..." class="flex-1 rounded-lg border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-900 px-2.5 py-1.5 text-xs text-stone-800 dark:text-stone-100 focus:border-amber-500 focus:outline-none">
-                        <button type="button" data-save-note="${recipe.id}" class="rounded-lg bg-stone-900 dark:bg-amber-500 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-stone-950 cursor-pointer">Save</button>
-                      </div>
-                    </div>
-                  </div>
-                ` : ""}
+                <button type="button" data-fav-id="${recipe.id}" class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-sm cursor-pointer ${recipe.favorite ? "bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400" : "bg-stone-100 dark:bg-stone-800 text-stone-400 hover:text-rose-500"}">${recipe.favorite ? "♥" : "♡"}</button>
               </div>
 
-              <div class="space-y-1.5">
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-toggle-id="${recipe.id}" class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-amber-50 dark:hover:bg-stone-700 py-2 text-xs font-semibold text-stone-700 dark:text-stone-200 cursor-pointer">${isExpanded ? "Hide Chart" : "View Chart"}</button>
-                  <button type="button" data-cook-id="${recipe.id}" class="rounded-xl bg-amber-600 hover:bg-amber-700 px-3 py-2 text-xs font-semibold text-white cursor-pointer">Cook</button>
-                  <button type="button" data-grocery-id="${recipe.id}" class="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 px-2.5 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300 cursor-pointer">+ Grocery</button>
+              <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-1">${escapeHtml(previewIngs)}</p>
+
+              <div class="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-stone-800 text-[11px] text-stone-500 dark:text-stone-400">
+                <div class="flex items-center gap-3 font-medium">
+                  <span>⏱ ${totalMin} min</span>
+                  <span>🔥 ${escapeHtml(nut.kcal)} kcal</span>
+                  <span>🍽 ${getBaseServings(recipe.servings)} srv</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-edit-id="${recipe.id}" class="flex-1 rounded-lg border border-stone-200 dark:border-stone-700 py-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 cursor-pointer">Edit</button>
-                  <button type="button" data-share-id="${recipe.id}" class="flex-1 rounded-lg border border-stone-200 dark:border-stone-700 py-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 cursor-pointer">Share</button>
-                  <button type="button" data-print-id="${recipe.id}" class="flex-1 rounded-lg border border-stone-200 dark:border-stone-700 py-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 cursor-pointer">Print</button>
-                  <button type="button" data-delete-id="${recipe.id}" class="flex-1 rounded-lg border border-stone-200 dark:border-stone-700 py-1.5 text-[11px] font-medium text-rose-500 cursor-pointer">Delete</button>
-                </div>
+                <span class="font-semibold text-amber-600 dark:text-amber-400">Open →</span>
               </div>
             </div>
           </article>
         `;
       }).join("");
     }
+
+    // --- FULL-SCREEN RECIPE DETAIL PAGE ---
+    function renderRecipeDetail() {
+      const recipe = recipes.find((r) => r.id === activeDetailRecipeId);
+      if (!recipe) {
+        closeRecipeDetail(false);
+        return;
+      }
+
+      const style = mealStyles[recipe.mealType] || mealStyles.Dinner;
+      const base = getBaseServings(recipe.servings);
+      const current = customServingsById[recipe.id] || base;
+      const isScaled = current !== base;
+      const totalMin = getTotalMinutes(recipe);
+      const nut = estimateNutrition(recipe);
+      const doneSet = completedStepsByRecipe[recipe.id] || new Set();
+      const swapInfo = activeSwapByRecipe[recipe.id] || null;
+
+      btnDetailFav.textContent = recipe.favorite ? "♥" : "♡";
+      btnDetailFav.className = recipe.favorite
+        ? "w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base transition cursor-pointer"
+        : "w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-400 flex items-center justify-center text-base transition cursor-pointer";
+
+      const chartRows = recipe.ingredients.map((ing) => {
+        const canMake = isMasalaOrSubRecipe(ing.item, recipe.id);
+        return `
+          <tr data-swap-recipe="${recipe.id}" data-swap-item="${escapeHtml(ing.item)}" class="hover:bg-amber-50/70 dark:hover:bg-stone-800 cursor-pointer transition">
+            <td class="px-3.5 py-2.5 font-medium text-stone-800 dark:text-stone-100">
+              ${escapeHtml(ing.item)}
+              ${canMake ? `<span class="ml-1.5 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">Make it</span>` : `<span class="ml-1 text-[10px] text-amber-600 dark:text-amber-400">⇄</span>`}
+            </td>
+            <td class="px-3.5 py-2.5 text-right ${isScaled ? "text-amber-700 dark:text-amber-400 font-bold" : "text-stone-600 dark:text-stone-300 font-medium"}">${escapeHtml(scaleAmount(ing.amount, base, current))}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const stepsHtml = recipe.steps.map((step, idx) => {
+        const done = doneSet.has(idx);
+        return `
+          <li data-step-recipe="${recipe.id}" data-step-idx="${idx}" class="flex items-start gap-3 rounded-2xl border p-3.5 cursor-pointer transition ${done ? "bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800" : "bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 hover:border-amber-300"}">
+            <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded-lg text-[11px] font-bold uppercase ${done ? "bg-emerald-600 text-white" : "bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300"}">${done ? "✓" : `Step ${idx + 1}`}</span>
+            <span class="text-sm leading-relaxed ${done ? "line-through text-stone-400" : "text-stone-800 dark:text-stone-100"}">${escapeHtml(step)}</span>
+          </li>
+        `;
+      }).join("");
+
+      recipeDetailBody.innerHTML = `
+        <!-- Hero Banner Card -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 shadow-sm border border-stone-200/80 dark:border-stone-800 overflow-hidden">
+          <div class="h-2.5 w-full bg-gradient-to-r ${style.bar}"></div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${recipe.isNonVeg ? "bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300" : "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"}">
+                ${recipe.isNonVeg ? "🔴 Non-Veg" : "🟢 Veg"}
+              </span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${style.badge}">${escapeHtml(recipe.mealType)}</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${escapeHtml(recipe.cuisine || "Everyday")}</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-tight">${escapeHtml(recipe.name)}</h2>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-2xl bg-stone-50 dark:bg-stone-800/80 p-2.5">
+                <p class="text-[10px] uppercase font-semibold text-stone-400">Prep</p>
+                <p class="text-xs sm:text-sm font-bold text-stone-800 dark:text-white mt-0.5">${escapeHtml(recipe.prepTime)}</p>
+              </div>
+              <div class="rounded-2xl bg-stone-50 dark:bg-stone-800/80 p-2.5">
+                <p class="text-[10px] uppercase font-semibold text-stone-400">Cook</p>
+                <p class="text-xs sm:text-sm font-bold text-stone-800 dark:text-white mt-0.5">${escapeHtml(recipe.cookTime)}</p>
+              </div>
+              <div class="rounded-2xl bg-stone-50 dark:bg-stone-800/80 p-2.5">
+                <p class="text-[10px] uppercase font-semibold text-stone-400">Total</p>
+                <p class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">${totalMin} min</p>
+              </div>
+            </div>
+
+            <!-- Per-Serving Nutrition Strip -->
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="rounded-xl bg-amber-50/70 dark:bg-stone-800 py-2"><p class="text-[10px] text-stone-400">Calories</p><p class="text-xs font-bold text-stone-900 dark:text-white">${escapeHtml(nut.kcal)}</p></div>
+              <div class="rounded-xl bg-emerald-50/70 dark:bg-stone-800 py-2"><p class="text-[10px] text-stone-400">Protein</p><p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(nut.protein)}</p></div>
+              <div class="rounded-xl bg-amber-50/70 dark:bg-stone-800 py-2"><p class="text-[10px] text-stone-400">Carbs</p><p class="text-xs font-bold text-amber-600 dark:text-amber-400">${escapeHtml(nut.carbs)}</p></div>
+              <div class="rounded-xl bg-rose-50/70 dark:bg-stone-800 py-2"><p class="text-[10px] text-stone-400">Fat</p><p class="text-xs font-bold text-rose-600 dark:text-rose-400">${escapeHtml(nut.fat)}</p></div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-cook-id="${recipe.id}" class="flex-1 min-w-[140px] rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 py-3 px-4 text-sm font-bold text-white shadow-sm transition cursor-pointer">
+                👨‍🍳 Start Cook Mode
+              </button>
+              <button type="button" data-grocery-id="${recipe.id}" class="rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 px-4 py-3 text-xs font-bold text-amber-800 dark:text-amber-300 cursor-pointer">
+                🛒 + Grocery
+              </button>
+              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(recipe.name + ' recipe')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/40 px-3.5 py-3 text-xs font-bold text-rose-600 dark:text-rose-400">
+                ▶ Video
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ingredients Section with Serving Scaler & Tap-to-Make -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 shadow-xs border border-stone-200/80 dark:border-stone-800 p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-stone-900 dark:text-white">Ingredients</h3>
+              <p class="text-[11px] text-stone-400">Tap any ingredient for swaps or <strong>Make it</strong> masala recipes</p>
+            </div>
+            <div class="flex items-center gap-1.5 rounded-xl bg-amber-50 dark:bg-stone-800 border border-amber-200 dark:border-stone-700 px-2.5 py-1.5">
+              <button type="button" data-scale-id="${recipe.id}" data-scale-delta="-1" class="w-6 h-6 rounded-lg bg-white dark:bg-stone-700 text-amber-800 dark:text-amber-300 font-bold text-xs cursor-pointer">−</button>
+              <span class="text-xs font-bold text-stone-900 dark:text-white px-1">${current} srv</span>
+              <button type="button" data-scale-id="${recipe.id}" data-scale-delta="1" class="w-6 h-6 rounded-lg bg-white dark:bg-stone-700 text-amber-800 dark:text-amber-300 font-bold text-xs cursor-pointer">+</button>
+              ${isScaled ? `<button type="button" data-scale-reset="${recipe.id}" class="ml-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer">Reset</button>` : ""}
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-stone-50 dark:bg-stone-800/80 text-stone-500 dark:text-stone-400 uppercase text-[10px]">
+                <tr><th class="px-3.5 py-2 font-semibold">Ingredient</th><th class="px-3.5 py-2 text-right font-semibold">${isScaled ? "Scaled Amount" : "Amount"}</th></tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 dark:divide-stone-800">${chartRows}</tbody>
+            </table>
+          </div>
+
+          ${swapInfo ? `
+            <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 p-3.5 space-y-2 text-xs text-amber-950 dark:text-amber-100">
+              ${swapInfo.masala ? `
+                <div>
+                  <p class="font-bold text-amber-800 dark:text-amber-300">🧪 ${escapeHtml(swapInfo.masala.title)}</p>
+                  <p class="mt-1"><strong>Ingredients:</strong> ${escapeHtml(swapInfo.masala.ingredients)}</p>
+                  <p class="mt-1"><strong>How to make:</strong> ${escapeHtml(swapInfo.masala.steps)}</p>
+                </div>
+              ` : ""}
+              ${swapInfo.linkedRecipe ? `
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span>Full recipe available: <strong>${escapeHtml(swapInfo.linkedRecipe.name)}</strong></span>
+                  <button type="button" data-jump-recipe="${swapInfo.linkedRecipe.id}" class="shrink-0 rounded-lg bg-amber-600 text-white px-3 py-1.5 text-[11px] font-semibold cursor-pointer">Open Recipe →</button>
+                </div>
+              ` : ""}
+              ${(!swapInfo.masala && !swapInfo.linkedRecipe && swapInfo.canAskAi) ? `
+                <div class="flex items-center justify-between gap-2">
+                  <span>Need homemade recipe for <strong>${escapeHtml(swapInfo.item)}</strong>?</span>
+                  <button type="button" data-ai-make-item="${escapeHtml(swapInfo.item)}" class="shrink-0 rounded-lg bg-amber-600 text-white px-3 py-1.5 text-[11px] font-semibold cursor-pointer">✨ Prepare Recipe</button>
+                </div>
+              ` : ""}
+              <p class="text-[11px] opacity-85 pt-1 border-t border-amber-200/70 dark:border-amber-800/70"><strong>Quick Swap:</strong> ${escapeHtml(swapInfo.swap)}</p>
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Stepwise Preparation Section -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-base font-bold text-stone-900 dark:text-white">Stepwise Preparation</h3>
+            <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">${doneSet.size}/${recipe.steps.length} done</span>
+          </div>
+          <ol class="space-y-2.5">${stepsHtml}</ol>
+        </div>
+
+        <!-- Personal Rating & Kitchen Notes -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 shadow-xs border border-stone-200/80 dark:border-stone-800 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-stone-900 dark:text-white">My Rating &amp; Kitchen Notes</h3>
+            <div class="flex items-center gap-1">
+              ${[1, 2, 3, 4, 5].map((star) => `<button type="button" data-rate-id="${recipe.id}" data-rate-val="${star}" class="text-lg leading-none px-0.5 cursor-pointer ${(recipe.rating || 0) >= star ? "text-amber-500" : "text-stone-300 dark:text-stone-600"}">★</button>`).join("")}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" data-note-input="${recipe.id}" value="${escapeHtml(recipe.note || "")}" placeholder="Save a tweak (e.g. extra curry leaves, less spice)..." class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-3 py-2 text-xs text-stone-800 dark:text-stone-100 focus:border-amber-500 focus:outline-none">
+            <button type="button" data-save-note="${recipe.id}" class="rounded-xl bg-stone-900 dark:bg-amber-500 px-4 py-2 text-xs font-semibold text-white dark:text-stone-950 cursor-pointer">Save</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pushNavHistory(stateName) {
+      try { history.pushState({ snapPlate: stateName }, ""); } catch (e) {}
+    }
+
+    function openRecipeDetail(id) {
+      activeDetailRecipeId = id;
+      renderRecipeDetail();
+      recipeDetailView.classList.remove("hidden");
+      recipeDetailView.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      pushNavHistory("detail");
+    }
+
+    function closeRecipeDetail() {
+      activeDetailRecipeId = null;
+      recipeDetailView.classList.add("hidden");
+      document.body.style.overflow = "";
+      renderRecipes();
+    }
+
+    btnDetailBack.addEventListener("click", closeRecipeDetail);
+    btnDetailFav.addEventListener("click", () => {
+      const r = recipes.find((x) => x.id === activeDetailRecipeId);
+      if (r) { r.favorite = !r.favorite; saveJson(STORAGE_KEY, recipes); renderRecipeDetail(); renderRecipes(); }
+    });
+    btnDetailEdit.addEventListener("click", () => {
+      const r = recipes.find((x) => x.id === activeDetailRecipeId);
+      if (r) { pushNavHistory("edit"); openEditModal(r); }
+    });
+    btnDetailShare.addEventListener("click", () => {
+      const r = recipes.find((x) => x.id === activeDetailRecipeId);
+      if (r) { pushNavHistory("share"); openShareModal(r); }
+    });
+    btnDetailPrint.addEventListener("click", () => {
+      const r = recipes.find((x) => x.id === activeDetailRecipeId);
+      if (r) printRecipeChart(r);
+    });
+    btnDetailDelete.addEventListener("click", () => {
+      const r = recipes.find((x) => x.id === activeDetailRecipeId);
+      if (r) {
+        recipes = recipes.filter((x) => x.id !== r.id);
+        saveJson(STORAGE_KEY, recipes);
+        closeRecipeDetail();
+        showToast(`Deleted "${r.name}".`);
+      }
+    });
+
+    // Event delegation inside Full-Screen Recipe Detail Body
+    recipeDetailBody.addEventListener("click", (event) => {
+      const swapRow = event.target.closest("[data-swap-recipe]");
+      if (swapRow) {
+        const rid = Number(swapRow.getAttribute("data-swap-recipe"));
+        const item = swapRow.getAttribute("data-swap-item");
+        activeSwapByRecipe[rid] = {
+          item,
+          swap: findIngredientSwap(item),
+          masala: findMasalaGuide(item),
+          linkedRecipe: findLinkedSubRecipe(item, rid),
+          canAskAi: isMasalaOrSubRecipe(item, rid)
+        };
+        renderRecipeDetail(); return;
+      }
+      const jumpBtn = event.target.closest("[data-jump-recipe]");
+      if (jumpBtn) { openRecipeDetail(Number(jumpBtn.getAttribute("data-jump-recipe"))); return; }
+      const aiMakeBtn = event.target.closest("[data-ai-make-item]");
+      if (aiMakeBtn) {
+        const itemName = aiMakeBtn.getAttribute("data-ai-make-item");
+        const apiKey = geminiApiKeyInput.value.trim();
+        if (!apiKey) {
+          closeRecipeDetail();
+          switchView("snap");
+          apiKeyBox.classList.remove("hidden");
+          geminiApiKeyInput.focus();
+          showToast("Connect your free Gemini API key in Snap AI tab first!");
+          return;
+        }
+        aiMakeBtn.disabled = true;
+        aiMakeBtn.textContent = "Preparing...";
+        (async () => {
+          try {
+            const prompt = `Give a clear homemade recipe to prepare "${itemName}" from scratch. Set mealType to "Sauce". Return ONLY valid JSON.`;
+            const parsed = await callGeminiJson(apiKey, [{ parts: [{ text: prompt }] }]);
+            const normIngs = Array.isArray(parsed.ingredients) && parsed.ingredients.length ? parsed.ingredients : [{ item: itemName, amount: "1 batch" }];
+            const created = {
+              id: Date.now(), name: parsed.name || `Homemade ${itemName}`, cuisine: "Everyday", mealType: "Sauce",
+              isNonVeg: typeof parsed.isNonVeg === "boolean" ? parsed.isNonVeg : detectIsNonVeg(itemName, normIngs),
+              favorite: false, prepTime: parsed.prepTime || "5 min", cookTime: parsed.cookTime || "10 min", servings: String(parsed.servings || "4"),
+              nutrition: parsed.nutrition || null, ingredients: normIngs,
+              steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps : ["Roast and blend spices evenly."]
+            };
+            recipes.unshift(created); saveJson(STORAGE_KEY, recipes);
+            openRecipeDetail(created.id);
+            showToast(`✨ Prepared & saved "${created.name}"!`);
+          } catch (err) {
+            aiMakeBtn.disabled = false; aiMakeBtn.textContent = "✨ Prepare Recipe";
+            showToast(`Error: ${err.message}`);
+          }
+        })();
+        return;
+      }
+      const stepRow = event.target.closest("[data-step-recipe]");
+      if (stepRow) {
+        const rid = Number(stepRow.getAttribute("data-step-recipe")), sidx = Number(stepRow.getAttribute("data-step-idx"));
+        if (!completedStepsByRecipe[rid]) completedStepsByRecipe[rid] = new Set();
+        if (completedStepsByRecipe[rid].has(sidx)) completedStepsByRecipe[rid].delete(sidx); else completedStepsByRecipe[rid].add(sidx);
+        renderRecipeDetail(); return;
+      }
+      const scaleBtn = event.target.closest("[data-scale-id]");
+      if (scaleBtn) {
+        const id = Number(scaleBtn.getAttribute("data-scale-id")), delta = Number(scaleBtn.getAttribute("data-scale-delta"));
+        const r = recipes.find((x) => x.id === id);
+        if (r) { customServingsById[id] = Math.max(1, Math.min(20, (customServingsById[id] || getBaseServings(r.servings)) + delta)); renderRecipeDetail(); }
+        return;
+      }
+      const resetBtn = event.target.closest("[data-scale-reset]");
+      if (resetBtn) { delete customServingsById[Number(resetBtn.getAttribute("data-scale-reset"))]; renderRecipeDetail(); return; }
+      const cookBtn = event.target.closest("[data-cook-id]");
+      if (cookBtn) { const r = recipes.find((x) => x.id === Number(cookBtn.getAttribute("data-cook-id"))); if (r) { pushNavHistory("cook"); openCookMode(r); } return; }
+      const groceryBtn = event.target.closest("[data-grocery-id]");
+      if (groceryBtn) { const r = recipes.find((x) => x.id === Number(groceryBtn.getAttribute("data-grocery-id"))); if (r) addRecipeToGroceryList(r); return; }
+      const rateBtn = event.target.closest("[data-rate-id]");
+      if (rateBtn) {
+        const rid = Number(rateBtn.getAttribute("data-rate-id")), val = Number(rateBtn.getAttribute("data-rate-val"));
+        const r = recipes.find((x) => x.id === rid);
+        if (r) { r.rating = r.rating === val ? 0 : val; saveJson(STORAGE_KEY, recipes); renderRecipeDetail(); showToast(r.rating ? `Rated ${r.rating}★` : "Rating cleared."); }
+        return;
+      }
+      const saveNoteBtn = event.target.closest("[data-save-note]");
+      if (saveNoteBtn) {
+        const rid = Number(saveNoteBtn.getAttribute("data-save-note"));
+        const input = recipeDetailBody.querySelector(`[data-note-input="${rid}"]`);
+        const r = recipes.find((x) => x.id === rid);
+        if (r && input) { r.note = input.value.trim(); saveJson(STORAGE_KEY, recipes); showToast(r.note ? "Kitchen note saved ✓" : "Note cleared."); }
+      }
+    });
 
     // Filter listeners (reset visibleLimit to 24 when switching filters)
     btnLoadMore.addEventListener("click", () => { visibleLimit += 24; renderRecipes(); });
@@ -2485,10 +2757,10 @@
             };
             recipes.unshift(created);
             saveJson(STORAGE_KEY, recipes);
-            expandedRecipeIds.add(created.id);
             selectedMealFilter = "All"; selectedCuisineFilter = "All"; selectedDietFilter = "All"; quickOnly = false; favoritesOnly = false;
             updateFilterPills();
             renderRecipes();
+            openRecipeDetail(created.id);
             showToast(`✨ Prepared & saved "${created.name}"!`);
           } catch (err) {
             aiPrepBtn.disabled = false;
@@ -2654,11 +2926,9 @@
         if (r) { recipes = recipes.filter((x) => x.id !== id); saveJson(STORAGE_KEY, recipes); renderRecipes(); showToast(`Deleted "${r.name}".`); }
         return;
       }
-      const toggleBtn = event.target.closest("[data-toggle-id]");
-      if (toggleBtn) {
-        const id = Number(toggleBtn.getAttribute("data-toggle-id"));
-        if (expandedRecipeIds.has(id)) expandedRecipeIds.delete(id); else expandedRecipeIds.add(id);
-        renderRecipes();
+      const cardEl = event.target.closest("[data-open-recipe]");
+      if (cardEl) {
+        openRecipeDetail(Number(cardEl.getAttribute("data-open-recipe")));
       }
     });
 
@@ -2698,6 +2968,7 @@
       delete customServingsById[target.id];
       saveJson(STORAGE_KEY, recipes);
       renderRecipes();
+      if (activeDetailRecipeId === target.id) renderRecipeDetail();
       closeEditModal();
       showToast(`Updated "${target.name}"!`);
     });
@@ -3018,7 +3289,7 @@
     }
 
     function closeBackupModal() { backupModal.classList.add("hidden"); confirmResetArmed = false; btnResetDefaults.textContent = "Reset to Original 367 Starter Recipes"; }
-    btnOpenBackup.addEventListener("click", () => { backupStatus.classList.add("hidden"); backupModal.classList.remove("hidden"); });
+    btnOpenBackup.addEventListener("click", () => { pushNavHistory("backup"); backupStatus.classList.add("hidden"); backupModal.classList.remove("hidden"); });
     btnCloseBackup.addEventListener("click", closeBackupModal);
     backupModal.addEventListener("click", (e) => { if (e.target === backupModal) closeBackupModal(); });
     btnExportJson.addEventListener("click", () => {
