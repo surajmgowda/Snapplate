@@ -1,7 +1,166 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:49:02.328Z",
+  "updatedAt": "2026-11-29T13:18:40.722Z",
   "recipes": [
+    {
+      "name": "Dragon Chicken",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "15 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "25g",
+        "fat": "18g",
+        "kcal": 450,
+        "protein": "35g"
+      },
+      "ingredients": [
+        {
+          "item": "Kashmiri Chili Paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Tomato Ketchup",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Vinegar",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Garlic (Sauce)",
+          "amount": "5-6 nos."
+        },
+        {
+          "item": "Ginger (Sauce)",
+          "amount": "1 inch"
+        },
+        {
+          "item": "Light Soy Sauce (Sauce)",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Coriander Stems",
+          "amount": "1/2 tbsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "Sugar",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Water",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "Chicken Breast",
+          "amount": "500g"
+        },
+        {
+          "item": "GG Paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Light Soy Sauce (Marination)",
+          "amount": "1/2 tbsp"
+        },
+        {
+          "item": "Vinegar (Marination)",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Eggs",
+          "amount": "1 nos."
+        },
+        {
+          "item": "White Pepper",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Baking Soda",
+          "amount": "1/4 tsp"
+        },
+        {
+          "item": "Cornflour (Marination)",
+          "amount": "4 tbsp"
+        },
+        {
+          "item": "Flour",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Oil (Marination)",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Oil for frying",
+          "amount": "as needed"
+        },
+        {
+          "item": "Oil (Assembly)",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Garlic (Assembly)",
+          "amount": "5-6 nos."
+        },
+        {
+          "item": "Ginger (Assembly)",
+          "amount": "1 inch"
+        },
+        {
+          "item": "Spring Onion whites",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Onion",
+          "amount": "2 nos."
+        },
+        {
+          "item": "Red Bell Pepper",
+          "amount": "1/2 nos."
+        },
+        {
+          "item": "Yellow Bell Pepper",
+          "amount": "1/2 nos."
+        },
+        {
+          "item": "Green Capsicum",
+          "amount": "1/2 nos."
+        },
+        {
+          "item": "Dragon Sauce",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "Cornflour Slurry",
+          "amount": "2-3 tbsp"
+        },
+        {
+          "item": "Spring Onion Greens",
+          "amount": "to garnish"
+        }
+      ],
+      "steps": [
+        "Prepare the dragon sauce by mixing Kashmiri chili paste, tomato ketchup, vinegar, minced garlic, minced ginger, light soy sauce, coriander stems, salt, sugar, and water in a bowl until smooth.",
+        "Marinate the cubed chicken breast with GG paste, salt, light soy sauce, vinegar, egg, white pepper, baking soda, cornflour, flour, and oil for 20 minutes.",
+        "Heat oil in a wok to 150°C and perform the first fry of the marinated chicken pieces for 4 minutes until partially cooked, then remove and drain.",
+        "Increase the oil temperature to 180°C and double fry the chicken pieces for 1 to 2 minutes until golden brown and crispy, then remove.",
+        "Heat 1 tablespoon of oil in a clean wok on high heat, add chopped garlic, ginger, and spring onion whites, and sauté for 30 seconds until fragrant.",
+        "Add thick-sliced onions, red bell pepper, yellow bell pepper, and green capsicum to the wok and stir-fry on high heat for 2 minutes until slightly tender.",
+        "Pour in the prepared dragon sauce and mix well with the vegetables.",
+        "Add the cornflour slurry to thicken the sauce, stirring continuously on medium heat until the sauce glosses and coats the vegetables.",
+        "Toss the crispy double-fried chicken into the wok until thoroughly coated with the thickened sauce.",
+        "Turn off the heat, garnish with finely sliced spring onion greens, and serve hot."
+      ],
+      "id": 1795958316583,
+      "favorite": false
+    },
     {
       "name": "Easy Pan Tandoori Chicken",
       "cuisine": "North Indian",
