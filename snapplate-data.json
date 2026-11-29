@@ -1,59 +1,7 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:21:58.146Z",
+  "updatedAt": "2026-11-29T12:22:23.360Z",
   "recipes": [
-    {
-      "id": 1795954916040,
-      "name": "Non Veg Loaded Fries",
-      "cuisine": "Everyday",
-      "mealType": "Dinner",
-      "isNonVeg": true,
-      "favorite": false,
-      "prepTime": "10 minutes",
-      "cookTime": "20 minutes",
-      "servings": "3 to 4 servings",
-      "nutrition": {
-        "carbs": "45g",
-        "fat": "32g",
-        "kcal": 580,
-        "protein": "24g"
-      },
-      "ingredients": [
-        {
-          "item": "Frozen french fries",
-          "amount": "500 grams"
-        },
-        {
-          "item": "Minced chicken or beef",
-          "amount": "250 grams"
-        },
-        {
-          "item": "Taco seasoning",
-          "amount": "1 tablespoon"
-        },
-        {
-          "item": "Cheddar cheese, shredded",
-          "amount": "1 cup"
-        },
-        {
-          "item": "Jalapenos, sliced",
-          "amount": "1/4 cup"
-        },
-        {
-          "item": "Sour cream",
-          "amount": "2 tablespoons"
-        }
-      ],
-      "steps": [
-        "Preheat your oven to 220C (425F) and bake the french fries according to the package instructions until they are golden and crispy.",
-        "While the fries are baking, heat a pan over medium heat and cook the minced meat with taco seasoning until fully browned and cooked through.",
-        "Once the fries are done, transfer them to an oven-safe dish or a baking sheet lined with parchment paper.",
-        "Evenly spread the cooked spiced meat over the crispy french fries.",
-        "Generously sprinkle the shredded cheddar cheese and sliced jalapenos over the top of the meat and fries.",
-        "Bake in the oven for 3 to 5 minutes, or until the cheese is completely melted and bubbly.",
-        "Remove from the oven, drizzle with sour cream, and serve immediately while hot."
-      ]
-    },
     {
       "id": 1795954911773,
       "name": "Non Veg Loaded Fries",
