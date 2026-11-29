@@ -1,7 +1,58 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:21:21.872Z",
+  "updatedAt": "2026-11-29T12:21:53.291Z",
   "recipes": [
+    {
+      "id": 1795954911773,
+      "name": "Non Veg Loaded Fries",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "favorite": false,
+      "prepTime": "10 minutes",
+      "cookTime": "20 minutes",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "45g",
+        "fat": "28g",
+        "kcal": 550,
+        "protein": "22g"
+      },
+      "ingredients": [
+        {
+          "item": "Frozen french fries",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Minced chicken or beef",
+          "amount": "250 grams"
+        },
+        {
+          "item": "Cheddar cheese, shredded",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Taco seasoning",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Jalapenos, sliced",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "Sour cream",
+          "amount": "3 tablespoons"
+        }
+      ],
+      "steps": [
+        "Preheat the oven or air fryer and cook the french fries according to the package instructions until golden and crispy.",
+        "In a skillet over medium heat, cook the minced meat with taco seasoning until fully browned and cooked through.",
+        "Transfer the cooked fries to an oven-safe dish or baking sheet in an even layer.",
+        "Top the hot fries evenly with the cooked minced meat and a generous layer of shredded cheddar cheese.",
+        "Place the loaded fries in the oven for 3 to 5 minutes until the cheese is completely melted and bubbly.",
+        "Remove from the oven, garnish with sliced jalapenos and drizzles of sour cream, and serve immediately."
+      ]
+    },
     {
       "id": 1795953971596,
       "name": "Dry Gobi",
