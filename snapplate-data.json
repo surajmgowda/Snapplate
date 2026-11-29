@@ -1,7 +1,79 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:22:27.465Z",
+  "updatedAt": "2026-11-29T12:22:47.106Z",
   "recipes": [
+    {
+      "id": 1795954964074,
+      "name": "Chicken Loaded Fries",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "favorite": false,
+      "prepTime": "15 minutes",
+      "cookTime": "20 minutes",
+      "servings": "3 servings",
+      "nutrition": {
+        "carbs": "45g",
+        "fat": "28g",
+        "kcal": 620,
+        "protein": "32g"
+      },
+      "ingredients": [
+        {
+          "item": "Frozen French Fries",
+          "amount": "500g"
+        },
+        {
+          "item": "Boneless Chicken Breast",
+          "amount": "300g"
+        },
+        {
+          "item": "Olive Oil",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Paprika",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Garlic Powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Shredded Cheddar Cheese",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Mayonnaise",
+          "amount": "3 tablespoons"
+        },
+        {
+          "item": "Hot Sauce",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Green Onions",
+          "amount": "2 tablespoons, chopped"
+        },
+        {
+          "item": "Salt",
+          "amount": "To taste"
+        },
+        {
+          "item": "Black Pepper",
+          "amount": "To taste"
+        }
+      ],
+      "steps": [
+        "Preheat the oven according to the frozen French fries package instructions and bake the fries until golden and crispy.",
+        "Cut the chicken breast into small bite-sized cubes and season with salt, black pepper, paprika, and garlic powder.",
+        "Heat olive oil in a skillet over medium-high heat and cook the chicken cubes until fully cooked and slightly browned, about 6 to 8 minutes.",
+        "In a small bowl, mix together the mayonnaise and hot sauce to create a spicy drizzle.",
+        "Arrange the baked fries on a baking sheet or an oven-safe serving dish, then top evenly with the cooked chicken and shredded cheddar cheese.",
+        "Place the loaded fries back into the oven or under a broiler for 3 to 5 minutes, or until the cheese is completely melted and bubbly.",
+        "Drizzle the spicy mayo over the top, garnish with freshly chopped green onions, and serve immediately."
+      ]
+    },
     {
       "id": 1795953971596,
       "name": "Dry Gobi",
