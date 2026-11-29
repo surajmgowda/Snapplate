@@ -1,7 +1,120 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:07:31.458Z",
+  "updatedAt": "2026-11-29T09:09:56.580Z",
   "recipes": [
+    {
+      "name": "Chicken Nizami",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "20 min",
+      "cookTime": "35 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "12g",
+        "fat": "22g",
+        "kcal": 420,
+        "protein": "38g"
+      },
+      "ingredients": [
+        {
+          "item": "Chicken",
+          "amount": "1 kg"
+        },
+        {
+          "item": "Thick curd",
+          "amount": "200 g"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Kashmiri red chilli powder",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Coriander powder",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Turmeric",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "Garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Oil",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Onions",
+          "amount": "3 medium"
+        },
+        {
+          "item": "Cashews",
+          "amount": "15 units"
+        },
+        {
+          "item": "Pistachios",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Water",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "Oil or ghee",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Bay leaf",
+          "amount": "1 unit"
+        },
+        {
+          "item": "Green cardamom",
+          "amount": "4 units"
+        },
+        {
+          "item": "Black cardamom",
+          "amount": "1 unit"
+        },
+        {
+          "item": "Cloves",
+          "amount": "4 units"
+        },
+        {
+          "item": "Cinnamon",
+          "amount": "1 inch"
+        },
+        {
+          "item": "Black peppercorns",
+          "amount": "6 units"
+        }
+      ],
+      "steps": [
+        "Marinate chicken with all the marination ingredients for 30 minutes.",
+        "Caramelise the onions until deep golden brown, then cool slightly and grind with the cashews and pistachios into a very smooth paste.",
+        "Add the onion-cashew-pistachio paste to the marinated chicken and mix thoroughly.",
+        "Heat 3 tbsp oil or ghee in a pan and add the whole spices.",
+        "Add the entire chicken mixture into the pan and cook uncovered for 5 to 7 minutes, stirring occasionally.",
+        "Cover and cook on medium-low heat for 20 to 25 minutes, until chicken is tender and the oil starts separating.",
+        "Add a little water if the gravy becomes too thick and simmer for another 5 minutes.",
+        "Finish with fresh coriander and serve hot."
+      ],
+      "id": 1795943394104,
+      "favorite": false
+    },
     {
       "name": "Easy Pan Tandoori Chicken",
       "cuisine": "North Indian",
