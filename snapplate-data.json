@@ -1,7 +1,81 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:03:47.558Z",
+  "updatedAt": "2026-11-29T12:04:22.114Z",
   "recipes": [
+    {
+      "id": 1795953860580,
+      "name": "Dry Gobi with Green Chutney",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": false,
+      "favorite": false,
+      "prepTime": "15 minutes",
+      "cookTime": "15 minutes",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "18g",
+        "fat": "7g",
+        "kcal": 145,
+        "protein": "4g"
+      },
+      "ingredients": [
+        {
+          "item": "Cauliflower florets",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Fresh coriander leaves",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Fresh mint leaves",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Green chilies",
+          "amount": "2 pieces"
+        },
+        {
+          "item": "Garlic cloves",
+          "amount": "3 pieces"
+        },
+        {
+          "item": "Ginger",
+          "amount": "1 inch piece"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Cornflour",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "All-purpose flour",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Salt",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Black pepper powder",
+          "amount": "1/2 teaspoon"
+        },
+        {
+          "item": "Oil for frying",
+          "amount": "2 tablespoons"
+        }
+      ],
+      "steps": [
+        "Blanch the cauliflower florets in hot salted water for 5 minutes, then drain and pat them completely dry.",
+        "In a mixing bowl, toss the dried cauliflower with cornflour, all-purpose flour, half the salt, and black pepper until well coated.",
+        "Heat oil in a pan over medium heat and shallow fry the cauliflower florets until golden brown and crispy. Remove and set aside.",
+        "In a blender, combine coriander leaves, mint leaves, green chilies, garlic, ginger, lemon juice, and remaining salt to make a smooth green chutney.",
+        "Toss the crispy fried cauliflower florets directly into the freshly prepared green chutney until evenly coated, and serve hot."
+      ]
+    },
     {
       "name": "Chicken 65 Biryani",
       "cuisine": "North Indian",
@@ -15802,6 +15876,50 @@
       "steps": [
         "Spread fiery red chili chutney on warm parathas.",
         "Fill with crispy gobi manchurian and spring onions; roll tight and serve hot."
+      ]
+    },
+    {
+      "id": 308,
+      "name": "Dry Gobi with Fiery Red Chutney",
+      "cuisine": "Indo-Chinese",
+      "mealType": "Snack",
+      "isNonVeg": false,
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "3",
+      "favorite": true,
+      "nutrition": {
+        "kcal": 310,
+        "protein": "8g",
+        "carbs": "42g",
+        "fat": "13g"
+      },
+      "ingredients": [
+        {
+          "item": "Cauliflower florets (blanched)",
+          "amount": "400 g"
+        },
+        {
+          "item": "Cornflour & maida batter",
+          "amount": "3/4 cup"
+        },
+        {
+          "item": "Garlic, ginger & spring onions",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Red chili-garlic chutney & soy sauce",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Tomato ketchup & vinegar",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Dip cauliflower florets in spiced cornflour-maida batter and deep-fry twice until extra crisp.",
+        "Prepare fiery chutney by blending soaked red chilies, garlic, tomato, vinegar, and salt.",
+        "Toss crispy gobi in sautéed garlic, onions, soy sauce, and red chili chutney; serve hot with extra chutney."
       ]
     }
   ],
