@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:09:02.988Z",
+  "updatedAt": "2026-11-29T12:09:08.827Z",
   "recipes": [
     {
       "id": 1795953971596,
@@ -15934,7 +15934,7 @@
       "item": "Vegetable Oil",
       "amount": "2 tablespoons",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.5667,
@@ -15948,7 +15948,7 @@
       "item": "Onion",
       "amount": "1 medium, finely chopped",
       "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795954130597.0906,
