@@ -1,17 +1,17 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:22:47.106Z",
+  "updatedAt": "2026-11-29T12:23:18.480Z",
   "recipes": [
     {
       "id": 1795954964074,
       "name": "Chicken Loaded Fries",
       "cuisine": "Everyday",
-      "mealType": "Dinner",
+      "mealType": "Snack",
       "isNonVeg": true,
       "favorite": false,
       "prepTime": "15 minutes",
       "cookTime": "20 minutes",
-      "servings": "3 servings",
+      "servings": "3",
       "nutrition": {
         "carbs": "45g",
         "fat": "28g",
