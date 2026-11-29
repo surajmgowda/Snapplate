@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:48:26.655Z",
+  "updatedAt": "2026-11-29T12:49:02.328Z",
   "recipes": [
     {
       "name": "Easy Pan Tandoori Chicken",
@@ -740,110 +740,6 @@
         "Combine the spiced yogurt mixture with the chicken mix, garnish with remaining coriander, and serve."
       ],
       "id": 1795943469988,
-      "favorite": false
-    },
-    {
-      "name": "Easy Pan Tandoori Chicken",
-      "cuisine": "North Indian",
-      "mealType": "Dinner",
-      "isNonVeg": true,
-      "prepTime": "15 min",
-      "cookTime": "25 min",
-      "servings": "4",
-      "nutrition": {
-        "kcal": 350,
-        "protein": "35g",
-        "carbs": "8g",
-        "fat": "20g"
-      },
-      "ingredients": [
-        {
-          "item": "thick yogurt",
-          "amount": "0.5 cup"
-        },
-        {
-          "item": "garlic paste",
-          "amount": "2 tbsp"
-        },
-        {
-          "item": "ginger paste",
-          "amount": "1 tbsp"
-        },
-        {
-          "item": "Kashmiri red chili powder",
-          "amount": "2 tbsp"
-        },
-        {
-          "item": "red chili powder",
-          "amount": "1 tbsp"
-        },
-        {
-          "item": "coriander powder",
-          "amount": "3 tbsp"
-        },
-        {
-          "item": "cumin powder",
-          "amount": "1 tsp"
-        },
-        {
-          "item": "turmeric powder",
-          "amount": "1 tsp"
-        },
-        {
-          "item": "chaat masala",
-          "amount": "1 tsp"
-        },
-        {
-          "item": "black pepper powder",
-          "amount": "0.5 tsp"
-        },
-        {
-          "item": "garam masala",
-          "amount": "1 tsp"
-        },
-        {
-          "item": "tandoori masala",
-          "amount": "1.5 tbsp"
-        },
-        {
-          "item": "lime juice",
-          "amount": "1 lime"
-        },
-        {
-          "item": "kasuri methi",
-          "amount": "1 tbsp"
-        },
-        {
-          "item": "salt",
-          "amount": "to taste"
-        },
-        {
-          "item": "chicken",
-          "amount": "500g"
-        },
-        {
-          "item": "oil",
-          "amount": "1 tbsp"
-        },
-        {
-          "item": "butter",
-          "amount": "2 tbsp"
-        },
-        {
-          "item": "fresh coriander",
-          "amount": "for garnish"
-        }
-      ],
-      "steps": [
-        "Mix all the marinade ingredients together until well combined.",
-        "Add the chicken and coat it thoroughly with the marinade, then cover and refrigerate for at least 30 minutes.",
-        "Heat a little oil in a pan and transfer the marinated chicken into it.",
-        "Add butter, cover, and cook while stirring occasionally.",
-        "Once the chicken releases its moisture and is cooked through, remove the lid.",
-        "Cook on high heat until the excess moisture reduces and the oil separates, keeping some semi-gravy in the pan.",
-        "Garnish with fresh coriander and serve hot with roti, naan, or rice."
-      ],
-      "id": 1795941217079,
       "favorite": false
     },
     {
