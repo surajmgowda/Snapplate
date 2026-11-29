@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:20:12.703Z",
+  "updatedAt": "2026-11-29T13:21:26.204Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -5400,7 +5400,7 @@
       "prepTime": "10 min",
       "cookTime": "12 min",
       "servings": "3",
-      "favorite": false,
+      "favorite": true,
       "nutrition": {
         "kcal": 290,
         "protein": "6g",
