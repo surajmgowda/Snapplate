@@ -1,0 +1,1652 @@
+{
+  "app": "SnapPlate",
+  "updatedAt": "2026-11-29T08:39:09.439Z",
+  "recipes": [
+    {
+      "name": "Easy Pan Tandoori Chicken",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "4",
+      "nutrition": {
+        "kcal": 350,
+        "protein": "35g",
+        "carbs": "8g",
+        "fat": "20g"
+      },
+      "ingredients": [
+        {
+          "item": "thick yogurt",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "garlic paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "ginger paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Kashmiri red chili powder",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "red chili powder",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "coriander powder",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "turmeric powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "chaat masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "black pepper powder",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "tandoori masala",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "lime juice",
+          "amount": "1 lime"
+        },
+        {
+          "item": "kasuri methi",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "chicken",
+          "amount": "500g"
+        },
+        {
+          "item": "oil",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "butter",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "fresh coriander",
+          "amount": "for garnish"
+        }
+      ],
+      "steps": [
+        "Mix all the marinade ingredients together until well combined.",
+        "Add the chicken and coat it thoroughly with the marinade, then cover and refrigerate for at least 30 minutes.",
+        "Heat a little oil in a pan and transfer the marinated chicken into it.",
+        "Add butter, cover, and cook while stirring occasionally.",
+        "Once the chicken releases its moisture and is cooked through, remove the lid.",
+        "Cook on high heat until the excess moisture reduces and the oil separates, keeping some semi-gravy in the pan.",
+        "Garnish with fresh coriander and serve hot with roti, naan, or rice."
+      ],
+      "id": 1795941217079,
+      "favorite": false
+    },
+    {
+      "id": 201,
+      "name": "Bisi Bele Bath",
+      "cuisine": "Karnataka",
+      "mealType": "Lunch",
+      "prepTime": "15 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 430,
+        "protein": "13g",
+        "carbs": "66g",
+        "fat": "12g"
+      },
+      "ingredients": [
+        {
+          "item": "Sona masoori rice",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Toor dal",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Mixed veggies (carrot, beans, peas)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Bisi bele bath powder",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Tamarind extract",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Ghee, cashews, mustard & curry leaves",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Pressure-cook rice and toor dal together with turmeric until soft.",
+        "Simmer mixed vegetables with tamarind extract, jaggery, salt, and bisi bele bath powder.",
+        "Fold in cooked rice-dal with hot water, top with sizzling ghee-cashew tadka, and serve with boondi."
+      ]
+    },
+    {
+      "id": 205,
+      "name": "Mangalorean Chicken Ghee Roast",
+      "cuisine": "Karnataka",
+      "mealType": "Dinner",
+      "prepTime": "20 min",
+      "cookTime": "25 min",
+      "servings": "3",
+      "favorite": true,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 510,
+        "protein": "35g",
+        "carbs": "9g",
+        "fat": "36g"
+      },
+      "ingredients": [
+        {
+          "item": "Bone-in chicken pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Byadgi dry red chilies",
+          "amount": "10 chilies"
+        },
+        {
+          "item": "Pure ghee",
+          "amount": "4 tbsp"
+        },
+        {
+          "item": "Yogurt (curd) & lemon juice",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Coriander, cumin, fenugreek & garlic",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Tamarind & jaggery",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Marinate chicken in yogurt, turmeric, and salt; dry-roast chilies and spices and grind with garlic and tamarind.",
+        "Sauté chicken in half the ghee until sealed and partially cooked.",
+        "Fry masala paste in remaining ghee until aromatic, toss in chicken, jaggery, and curry leaves, and roast until glossy."
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Gongura Mutton",
+      "cuisine": "Andhra",
+      "mealType": "Dinner",
+      "prepTime": "20 min",
+      "cookTime": "45 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 520,
+        "protein": "34g",
+        "carbs": "11g",
+        "fat": "37g"
+      },
+      "ingredients": [
+        {
+          "item": "Bone-in mutton pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Fresh gongura (sorrel leaves)",
+          "amount": "3 cups packed"
+        },
+        {
+          "item": "Onions & green chilies",
+          "amount": "2 medium"
+        },
+        {
+          "item": "Guntur red chili & coriander powder",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Ginger-garlic paste & sesame oil",
+          "amount": "4 tbsp"
+        }
+      ],
+      "steps": [
+        "Pressure-cook marinated mutton with onions, ginger-garlic paste, and spices until tender.",
+        "Wilt washed gongura leaves with green chilies in oil and mash into a tangy paste.",
+        "Simmer cooked mutton and gongura paste together for 10 minutes until rich and fiery; serve with hot rice."
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Nati Style Donne Chicken Biryani",
+      "cuisine": "Karnataka",
+      "mealType": "Lunch",
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "favorite": true,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 560,
+        "protein": "33g",
+        "carbs": "58g",
+        "fat": "21g"
+      },
+      "ingredients": [
+        {
+          "item": "Seeraga samba rice (soaked)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Chicken pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Fresh coriander & mint leaves",
+          "amount": "2 cups packed"
+        },
+        {
+          "item": "Green chilies, ginger & garlic",
+          "amount": "6 chilies"
+        },
+        {
+          "item": "Yogurt, ghee & whole garam masala",
+          "amount": "1/2 cup"
+        }
+      ],
+      "steps": [
+        "Blend coriander, mint, green chilies, ginger, and garlic into a vibrant green masala.",
+        "Sauté whole spices and onions in ghee, then cook chicken with green masala and yogurt.",
+        "Stir in soaked seeraga samba rice and hot water, cover tightly, and steam on low heat until fluffy."
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Andhra Kodi Pulao",
+      "cuisine": "Andhra",
+      "mealType": "Lunch",
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "favorite": true,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 550,
+        "protein": "32g",
+        "carbs": "56g",
+        "fat": "20g"
+      },
+      "ingredients": [
+        {
+          "item": "Basmati rice (soaked 20 min)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Chicken pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Slit green chilies & Guntur chili powder",
+          "amount": "6 chilies"
+        },
+        {
+          "item": "Onions, ginger-garlic paste & yogurt",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Whole spices, mint, coriander & ghee",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Marinate chicken with yogurt, ginger-garlic paste, chili powder, turmeric, and garam masala.",
+        "Sauté whole spices, onions, and green chilies in ghee, then cook chicken until oil separates.",
+        "Add soaked rice, herbs, and hot water; simmer covered on low heat until fragrant and separate."
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Mysore Masala Dosa",
+      "cuisine": "Karnataka",
+      "mealType": "Breakfast",
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 370,
+        "protein": "9g",
+        "carbs": "54g",
+        "fat": "13g"
+      },
+      "ingredients": [
+        {
+          "item": "Fermented dosa batter",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Byadgi red chilies & garlic",
+          "amount": "6 chilies"
+        },
+        {
+          "item": "Roasted chana dal & tamarind",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Spiced mashed potato palya",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Butter or ghee",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Blend soaked Byadgi chilies, garlic, roasted chana dal, tamarind, and salt into fiery red chutney.",
+        "Spread dosa batter crisp on a hot tawa, smear butter and red chutney across the inside.",
+        "Spoon warm potato palya in the center, fold golden, and serve with coconut chutney."
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Neer Dosa",
+      "cuisine": "Karnataka",
+      "mealType": "Breakfast",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 260,
+        "protein": "5g",
+        "carbs": "46g",
+        "fat": "6g"
+      },
+      "ingredients": [
+        {
+          "item": "Raw dosa rice (soaked 4 hrs)",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Fresh grated coconut",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Water (for thin batter)",
+          "amount": "3 cups"
+        },
+        {
+          "item": "Salt",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Oil for greasing pan",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Grind soaked rice and coconut into a smooth paste, then thin with water and salt until watery.",
+        "Pour a ladle of batter from the edges inward onto a hot lightly greased tawa.",
+        "Cover and steam 45 seconds without flipping, fold softly, and serve with chutney or chicken curry."
+      ]
+    },
+    {
+      "id": 204,
+      "name": "Ragi Mudde & Bassaru",
+      "cuisine": "Karnataka",
+      "mealType": "Lunch",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 350,
+        "protein": "12g",
+        "carbs": "62g",
+        "fat": "6g"
+      },
+      "ingredients": [
+        {
+          "item": "Ragi flour (finger millet)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Water (for mudde)",
+          "amount": "2.25 cups"
+        },
+        {
+          "item": "Toor dal & mixed greens",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Roasted cumin, pepper, garlic & chili",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Ghee",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Boil water with ghee, add ragi flour, cover 3 minutes, stir vigorously until lump-free, and shape into smooth balls.",
+        "Boil dal and greens, reserve the broth, and blend a small portion with roasted spices and garlic.",
+        "Simmer spiced broth with mustard-garlic tadka and serve hot alongside warm ragi mudde."
+      ]
+    },
+    {
+      "id": 206,
+      "name": "Kori Rotti",
+      "cuisine": "Karnataka",
+      "mealType": "Dinner",
+      "prepTime": "15 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 480,
+        "protein": "30g",
+        "carbs": "38g",
+        "fat": "22g"
+      },
+      "ingredients": [
+        {
+          "item": "Chicken pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Fresh grated coconut",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Byadgi red chilies & coriander seeds",
+          "amount": "8 chilies"
+        },
+        {
+          "item": "Onions, garlic & tamarind",
+          "amount": "2 medium"
+        },
+        {
+          "item": "Crisp kori rotti (rice wafers)",
+          "amount": "1 pack"
+        }
+      ],
+      "steps": [
+        "Roast chilies, coriander, cumin, fenugreek, and peppercorns; grind with coconut, garlic, and tamarind.",
+        "Simmer chicken with sliced onions, turmeric, salt, and ground coconut masala until tender.",
+        "Break crisp kori rotti onto a plate and ladle hot coconut chicken curry generously on top."
+      ]
+    },
+    {
+      "id": 207,
+      "name": "Coorg Pandi Curry",
+      "cuisine": "Karnataka",
+      "mealType": "Dinner",
+      "prepTime": "20 min",
+      "cookTime": "45 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 540,
+        "protein": "31g",
+        "carbs": "8g",
+        "fat": "42g"
+      },
+      "ingredients": [
+        {
+          "item": "Pork shoulder/belly cubes",
+          "amount": "600 g"
+        },
+        {
+          "item": "Roasted dark masala (pepper, cumin, coriander)",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Kachampuli (Coorg black vinegar)",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Onions, ginger, garlic & green chilies",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Curry leaves & turmeric",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Dry-roast whole spices until dark brown and grind into Kodava dark masala.",
+        "Simmer marinated pork with onions, ginger-garlic paste, green chilies, and dark masala until fork-tender.",
+        "Stir in kachampuli vinegar for the final 5 minutes for its signature tangy dark glaze."
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Maddur Vada",
+      "cuisine": "Karnataka",
+      "mealType": "Snack",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 270,
+        "protein": "5g",
+        "carbs": "32g",
+        "fat": "13g"
+      },
+      "ingredients": [
+        {
+          "item": "Rice flour",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Fine rava & maida",
+          "amount": "1 cup combined"
+        },
+        {
+          "item": "Onions (finely chopped)",
+          "amount": "2 medium"
+        },
+        {
+          "item": "Curry leaves, green chili & cashews",
+          "amount": "1/3 cup"
+        },
+        {
+          "item": "Hot oil + oil for frying",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Mix flours, onions, chili, curry leaves, cashews, salt, and 2 tbsp hot oil; sprinkle water into a stiff dough.",
+        "Pat small portions into thin flat discs on a greased sheet.",
+        "Deep-fry on medium heat until golden and crunchy; serve hot with filter coffee."
+      ]
+    },
+    {
+      "id": 210,
+      "name": "Pesarattu & Upma",
+      "cuisine": "Andhra",
+      "mealType": "Breakfast",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 340,
+        "protein": "14g",
+        "carbs": "50g",
+        "fat": "9g"
+      },
+      "ingredients": [
+        {
+          "item": "Whole green moong dal (soaked)",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Raw rice",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Fresh ginger, green chilies & cumin",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Warm rava upma (for filling)",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Finely chopped onion & oil",
+          "amount": "1 medium"
+        }
+      ],
+      "steps": [
+        "Grind soaked green moong, rice, ginger, green chilies, and cumin into a smooth batter with salt.",
+        "Spread thinly on a hot tawa, scatter chopped onions, and drizzle oil around the edges.",
+        "Spoon warm upma into the center, fold crisp, and serve with spicy ginger chutney."
+      ]
+    },
+    {
+      "id": 211,
+      "name": "Gutti Vankaya Kura",
+      "cuisine": "Andhra",
+      "mealType": "Lunch",
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 330,
+        "protein": "9g",
+        "carbs": "24g",
+        "fat": "22g"
+      },
+      "ingredients": [
+        {
+          "item": "Tender baby brinjals (slit in quarters)",
+          "amount": "10 pieces"
+        },
+        {
+          "item": "Roasted peanuts & sesame seeds",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Dry coconut, coriander & red chilies",
+          "amount": "1/3 cup"
+        },
+        {
+          "item": "Onion, garlic & tamarind pulp",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Oil & curry leaves",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Grind roasted peanuts, sesame, dry coconut, spices, onion, garlic, and tamarind into a thick paste.",
+        "Stuff the masala generously inside the slit baby brinjals.",
+        "Slow-cook in oil with curry leaves and remaining masala until brinjals are silky tender."
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Andhra Pepper Chicken Fry",
+      "cuisine": "Andhra",
+      "mealType": "Dinner",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 420,
+        "protein": "36g",
+        "carbs": "7g",
+        "fat": "27g"
+      },
+      "ingredients": [
+        {
+          "item": "Chicken pieces (small curry cut)",
+          "amount": "500 g"
+        },
+        {
+          "item": "Freshly crushed black pepper",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Red chili powder & garam masala",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Onions, curry leaves & green chilies",
+          "amount": "2 medium"
+        },
+        {
+          "item": "Ginger-garlic paste & oil",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Sauté onions, curry leaves, and ginger-garlic paste in oil until golden.",
+        "Add chicken, turmeric, chili powder, and salt; cook covered in its own juices until tender.",
+        "Uncover and dry-roast on medium-high heat with crushed black pepper and garam masala until crisp."
+      ]
+    },
+    {
+      "id": 215,
+      "name": "Nellore Chepala Pulusu",
+      "cuisine": "Andhra",
+      "mealType": "Dinner",
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 360,
+        "protein": "30g",
+        "carbs": "14g",
+        "fat": "20g"
+      },
+      "ingredients": [
+        {
+          "item": "Firm fish steaks (seer/rohu)",
+          "amount": "500 g"
+        },
+        {
+          "item": "Tamarind extract",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Raw mango pieces",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Onions, tomatoes & green chilies",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Fenugreek-mustard powder & chili powder",
+          "amount": "2.5 tbsp"
+        }
+      ],
+      "steps": [
+        "Sauté onions, green chilies, curry leaves, and tomatoes in sesame oil with chili powder and turmeric.",
+        "Pour in tamarind extract and simmer 10 minutes until tangy gravy thickens.",
+        "Gently slide in fish steaks and raw mango, finish with roasted fenugreek-mustard powder, and simmer 8 minutes."
+      ]
+    },
+    {
+      "id": 216,
+      "name": "Andhra Punugulu",
+      "cuisine": "Andhra",
+      "mealType": "Snack",
+      "prepTime": "8 min",
+      "cookTime": "10 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 250,
+        "protein": "6g",
+        "carbs": "36g",
+        "fat": "9g"
+      },
+      "ingredients": [
+        {
+          "item": "Thick fermented idli/dosa batter",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Rice flour",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Finely chopped onion & green chili",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Cumin seeds & curry leaves",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Oil for deep frying",
+          "amount": "As needed"
+        }
+      ],
+      "steps": [
+        "Stir rice flour, chopped onion, green chili, cumin, curry leaves, and salt into thick batter.",
+        "Drop small spoonfuls into hot oil and fry until puffed and golden crisp.",
+        "Drain and serve hot with spicy Andhra peanut or ginger chutney."
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Masala Dosa",
+      "cuisine": "Karnataka",
+      "mealType": "Breakfast",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 340,
+        "protein": "8g",
+        "carbs": "52g",
+        "fat": "11g"
+      },
+      "ingredients": [
+        {
+          "item": "Fermented dosa batter",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Boiled potatoes (mashed)",
+          "amount": "2 medium"
+        },
+        {
+          "item": "Onion (thinly sliced)",
+          "amount": "1 medium"
+        },
+        {
+          "item": "Mustard seeds & curry leaves",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Ghee or oil",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Temper mustard seeds and curry leaves in oil, then sauté onion, green chili, turmeric, and mashed potatoes.",
+        "Spread dosa batter thinly on a hot greased tawa and drizzle ghee around the edges.",
+        "Place spiced potato filling in the center, fold crisp, and serve with chutney and sambar."
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Aloo Paratha",
+      "cuisine": "North Indian",
+      "mealType": "Breakfast",
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 390,
+        "protein": "9g",
+        "carbs": "58g",
+        "fat": "14g"
+      },
+      "ingredients": [
+        {
+          "item": "Whole wheat flour (atta)",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Boiled potatoes (mashed)",
+          "amount": "2 large"
+        },
+        {
+          "item": "Green chili & ginger (minced)",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Cumin, garam masala & coriander",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Ghee or butter",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Knead whole wheat flour with water and salt into a soft dough; rest 10 minutes.",
+        "Mix mashed potatoes with chili, ginger, spices, and salt; stuff inside dough balls and roll gently.",
+        "Cook on a hot tawa with ghee until golden brown on both sides; serve with curd."
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Kanda Poha",
+      "cuisine": "North Indian",
+      "mealType": "Breakfast",
+      "prepTime": "8 min",
+      "cookTime": "10 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 280,
+        "protein": "6g",
+        "carbs": "46g",
+        "fat": "8g"
+      },
+      "ingredients": [
+        {
+          "item": "Thick flattened rice (poha)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Onion (finely chopped)",
+          "amount": "1 medium"
+        },
+        {
+          "item": "Roasted peanuts",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Mustard seeds, curry leaves & turmeric",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Lemon juice & coriander",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Rinse poha in a strainer until soft and drain completely.",
+        "Temper mustard seeds, curry leaves, peanuts, and chopped onion with turmeric in oil.",
+        "Fold in soaked poha and salt, steam 2 minutes, and finish with lemon juice and coriander."
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Idli Sambar",
+      "cuisine": "Karnataka",
+      "mealType": "Breakfast",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 290,
+        "protein": "10g",
+        "carbs": "54g",
+        "fat": "4g"
+      },
+      "ingredients": [
+        {
+          "item": "Idli batter",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Toor dal (cooked)",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Mixed veggies (drumstick, carrot, onion)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Sambar powder",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Tamarind pulp",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Steam batter in greased idli moulds for 10–12 minutes until fluffy.",
+        "Simmer cooked toor dal with veggies, tamarind pulp, sambar powder, and salt.",
+        "Finish sambar with mustard-curry leaf tadka and serve hot with soft idlis."
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Hyderabadi Chicken Biryani",
+      "cuisine": "Andhra",
+      "mealType": "Lunch",
+      "prepTime": "25 min",
+      "cookTime": "35 min",
+      "servings": "4",
+      "favorite": true,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 580,
+        "protein": "34g",
+        "carbs": "60g",
+        "fat": "22g"
+      },
+      "ingredients": [
+        {
+          "item": "Basmati rice (soaked)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Chicken pieces",
+          "amount": "500 g"
+        },
+        {
+          "item": "Yogurt (curd)",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Fried onions (birista)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Biryani masala & ginger-garlic paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Mint, coriander & saffron milk",
+          "amount": "1/2 cup"
+        }
+      ],
+      "steps": [
+        "Marinate chicken with yogurt, ginger-garlic paste, biryani masala, herbs, and half the fried onions.",
+        "Parboil soaked basmati rice with whole spices until 70% cooked and drain.",
+        "Layer chicken and rice in a heavy pot, drizzle saffron milk and ghee, seal, and cook on low dum for 25 minutes."
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Rajma Chawal",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "prepTime": "15 min",
+      "cookTime": "30 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 460,
+        "protein": "16g",
+        "carbs": "74g",
+        "fat": "10g"
+      },
+      "ingredients": [
+        {
+          "item": "Red kidney beans (boiled)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Basmati rice (steamed)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Onion & tomato puree",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Rajma masala & cumin",
+          "amount": "2 tsp"
+        }
+      ],
+      "steps": [
+        "Sauté cumin, ginger-garlic paste, and onion-tomato puree with spices until oil separates.",
+        "Add boiled rajma with broth and simmer 15 minutes until rich and thick.",
+        "Serve piping hot over steamed basmati rice with sliced onions."
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Chole Bhature",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "prepTime": "20 min",
+      "cookTime": "25 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 560,
+        "protein": "15g",
+        "carbs": "72g",
+        "fat": "23g"
+      },
+      "ingredients": [
+        {
+          "item": "Chickpeas (boiled)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Onion-tomato masala base",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Chole masala & amchur",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "All-purpose flour (maida)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Yogurt (for dough)",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Simmer boiled chickpeas in spiced onion-tomato masala with chole masala until dark and aromatic.",
+        "Knead maida with yogurt, a pinch of baking soda, and water; rest and roll into discs.",
+        "Deep-fry bhature until puffed and golden; serve immediately with hot chole."
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Dal Tadka",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 320,
+        "protein": "14g",
+        "carbs": "44g",
+        "fat": "10g"
+      },
+      "ingredients": [
+        {
+          "item": "Yellow toor & moong dal",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Tomato & onion (chopped)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Ghee",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Garlic cloves, cumin & dried chili",
+          "amount": "4 cloves"
+        },
+        {
+          "item": "Turmeric & Kashmiri chili powder",
+          "amount": "1 tsp"
+        }
+      ],
+      "steps": [
+        "Pressure-cook rinsed dal with turmeric, salt, and water until creamy.",
+        "Sauté onion and tomato with mild spices and stir into cooked dal.",
+        "Pour sizzling ghee tadka of cumin, garlic, and red chili over the top."
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Butter Chicken (Murgh Makhani)",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "prepTime": "20 min",
+      "cookTime": "25 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": true,
+      "nutrition": {
+        "kcal": 490,
+        "protein": "34g",
+        "carbs": "14g",
+        "fat": "33g"
+      },
+      "ingredients": [
+        {
+          "item": "Boneless chicken thighs",
+          "amount": "500 g"
+        },
+        {
+          "item": "Ripe tomatoes (pureed)",
+          "amount": "3 large"
+        },
+        {
+          "item": "Butter",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Fresh cream",
+          "amount": "1/3 cup"
+        },
+        {
+          "item": "Ginger-garlic paste & garam masala",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Kasuri methi",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Pan-sear spiced, yogurt-marinated chicken pieces until lightly charred.",
+        "Simmer tomato puree with butter, ginger-garlic paste, and Kashmiri chili until silky.",
+        "Fold in chicken, cream, and crushed kasuri methi; serve hot with naan or jeera rice."
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Palak Paneer",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "prepTime": "12 min",
+      "cookTime": "18 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 360,
+        "protein": "18g",
+        "carbs": "14g",
+        "fat": "26g"
+      },
+      "ingredients": [
+        {
+          "item": "Fresh spinach (palak)",
+          "amount": "250 g"
+        },
+        {
+          "item": "Paneer cubes",
+          "amount": "250 g"
+        },
+        {
+          "item": "Onion & tomato (chopped)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Garlic & ginger (minced)",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Cumin, garam masala & cream",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Blanch spinach 2 minutes, cool in cold water, and blend into a bright green puree.",
+        "Sauté cumin, garlic, onion, and tomato until soft, then stir in spinach puree.",
+        "Simmer with paneer cubes, garam masala, and a swirl of cream for 5 minutes."
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Paneer Butter Masala",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "prepTime": "12 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 420,
+        "protein": "17g",
+        "carbs": "18g",
+        "fat": "31g"
+      },
+      "ingredients": [
+        {
+          "item": "Paneer cubes",
+          "amount": "250 g"
+        },
+        {
+          "item": "Tomatoes & cashews (blended)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Butter",
+          "amount": "2.5 tbsp"
+        },
+        {
+          "item": "Garam masala & chili powder",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Fresh cream & kasuri methi",
+          "amount": "3 tbsp"
+        }
+      ],
+      "steps": [
+        "Simmer tomatoes and soaked cashews, then blend into a smooth gravy.",
+        "Cook the gravy in butter with ginger-garlic paste and spices for 8 minutes.",
+        "Add paneer cubes, cream, and kasuri methi; simmer 3 minutes and serve warm."
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Dal Makhani",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "prepTime": "15 min",
+      "cookTime": "45 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 410,
+        "protein": "15g",
+        "carbs": "42g",
+        "fat": "20g"
+      },
+      "ingredients": [
+        {
+          "item": "Whole black urad dal (soaked)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Rajma (kidney beans)",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "Tomato puree",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Butter",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Fresh cream",
+          "amount": "1/3 cup"
+        }
+      ],
+      "steps": [
+        "Pressure-cook soaked urad dal and rajma until completely tender.",
+        "Simmer slowly with tomato puree, ginger-garlic paste, chili powder, and butter for 25 minutes.",
+        "Mash lightly for creaminess, finish with fresh cream, and serve warm."
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Pav Bhaji",
+      "cuisine": "North Indian",
+      "mealType": "Snack",
+      "prepTime": "15 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 440,
+        "protein": "10g",
+        "carbs": "62g",
+        "fat": "17g"
+      },
+      "ingredients": [
+        {
+          "item": "Boiled potatoes, peas & cauliflower",
+          "amount": "3 cups"
+        },
+        {
+          "item": "Onion, tomato & capsicum",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Pav bhaji masala",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Butter",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Soft pav buns",
+          "amount": "6 buns"
+        }
+      ],
+      "steps": [
+        "Sauté onion, capsicum, and tomato in butter with pav bhaji masala.",
+        "Add boiled veggies and mash thoroughly on the pan with a splash of water.",
+        "Toast slit pav buns in butter and serve with hot bhaji, chopped onion, and lemon."
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Punjabi Samosa",
+      "cuisine": "North Indian",
+      "mealType": "Snack",
+      "prepTime": "20 min",
+      "cookTime": "20 min",
+      "servings": "4",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 310,
+        "protein": "6g",
+        "carbs": "38g",
+        "fat": "15g"
+      },
+      "ingredients": [
+        {
+          "item": "All-purpose flour (maida)",
+          "amount": "1.5 cups"
+        },
+        {
+          "item": "Boiled potatoes & green peas",
+          "amount": "2.5 cups"
+        },
+        {
+          "item": "Cumin, coriander seeds & garam masala",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Carom seeds (ajwain) & oil",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Oil for frying",
+          "amount": "As needed"
+        }
+      ],
+      "steps": [
+        "Make a stiff dough with flour, ajwain, oil, and cold water; rest 15 minutes.",
+        "Sauté spiced mashed potatoes and peas; shape dough into cones, fill, and seal.",
+        "Fry on low-medium heat until crisp and flaky; serve with chutneys."
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Masala Chai",
+      "cuisine": "North Indian",
+      "mealType": "Snack",
+      "prepTime": "3 min",
+      "cookTime": "7 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 120,
+        "protein": "4g",
+        "carbs": "16g",
+        "fat": "4g"
+      },
+      "ingredients": [
+        {
+          "item": "Water",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Whole milk",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Assam black tea leaves",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Crushed ginger & green cardamom",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Sugar",
+          "amount": "2 tsp"
+        }
+      ],
+      "steps": [
+        "Boil water with crushed ginger and cardamom pods for 2 minutes.",
+        "Add black tea leaves and sugar, simmering until deep amber.",
+        "Pour in milk, bring to a rolling boil twice, strain, and serve hot."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Avocado Toast",
+      "cuisine": "Everyday",
+      "mealType": "Breakfast",
+      "prepTime": "5 min",
+      "cookTime": "3 min",
+      "servings": "1",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 320,
+        "protein": "8g",
+        "carbs": "30g",
+        "fat": "19g"
+      },
+      "ingredients": [
+        {
+          "item": "Sourdough bread",
+          "amount": "2 slices"
+        },
+        {
+          "item": "Ripe avocado",
+          "amount": "1 medium"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Chili flakes & salt",
+          "amount": "To taste"
+        }
+      ],
+      "steps": [
+        "Toast sourdough slices until crisp.",
+        "Mash avocado with lemon juice and salt.",
+        "Spread on toast and top with chili flakes."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Paneer Tikka Wrap",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "prepTime": "8 min",
+      "cookTime": "10 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 410,
+        "protein": "18g",
+        "carbs": "42g",
+        "fat": "19g"
+      },
+      "ingredients": [
+        {
+          "item": "Whole wheat wraps",
+          "amount": "2"
+        },
+        {
+          "item": "Paneer cubes",
+          "amount": "200 g"
+        },
+        {
+          "item": "Bell peppers & onion",
+          "amount": "1 cup sliced"
+        },
+        {
+          "item": "Mint chutney",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Sauté spiced paneer cubes with peppers and onions.",
+        "Warm wraps and spread mint chutney.",
+        "Fill, roll tightly, and serve warm."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Garlic Butter Pasta",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "prepTime": "5 min",
+      "cookTime": "12 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 450,
+        "protein": "14g",
+        "carbs": "58g",
+        "fat": "18g"
+      },
+      "ingredients": [
+        {
+          "item": "Spaghetti",
+          "amount": "200 g"
+        },
+        {
+          "item": "Butter",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Garlic cloves",
+          "amount": "4 minced"
+        },
+        {
+          "item": "Parmesan cheese",
+          "amount": "1/3 cup"
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until al dente and save 1/4 cup pasta water.",
+        "Gently sizzle minced garlic in butter for 1 minute.",
+        "Toss pasta with garlic butter, pasta water, and Parmesan."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Spiced Roasted Makhana",
+      "cuisine": "Everyday",
+      "mealType": "Snack",
+      "prepTime": "2 min",
+      "cookTime": "8 min",
+      "servings": "2",
+      "favorite": false,
+      "isNonVeg": false,
+      "nutrition": {
+        "kcal": 160,
+        "protein": "4g",
+        "carbs": "26g",
+        "fat": "4g"
+      },
+      "ingredients": [
+        {
+          "item": "Fox nuts (makhana)",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Ghee or olive oil",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Turmeric & chaat masala",
+          "amount": "1/2 tsp each"
+        },
+        {
+          "item": "Salt",
+          "amount": "To taste"
+        }
+      ],
+      "steps": [
+        "Dry-roast makhana on low heat until crunchy.",
+        "Drizzle ghee and toss with turmeric, chaat masala, and salt.",
+        "Cool 2 minutes and enjoy crisp."
+      ]
+    }
+  ],
+  "groceryList": [],
+  "mealPlan": {}
+}
