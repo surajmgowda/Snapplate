@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:06:14.670Z",
+  "updatedAt": "2026-11-29T12:08:37.400Z",
   "recipes": [
     {
       "id": 1795953971596,
@@ -15874,6 +15874,50 @@
       "steps": [
         "Spread fiery red chili chutney on warm parathas.",
         "Fill with crispy gobi manchurian and spring onions; roll tight and serve hot."
+      ]
+    },
+    {
+      "id": 308,
+      "name": "Dry Gobi with Fiery Red Chutney",
+      "cuisine": "Indo-Chinese",
+      "mealType": "Snack",
+      "isNonVeg": false,
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "3",
+      "favorite": true,
+      "nutrition": {
+        "kcal": 310,
+        "protein": "8g",
+        "carbs": "42g",
+        "fat": "13g"
+      },
+      "ingredients": [
+        {
+          "item": "Cauliflower florets (blanched)",
+          "amount": "400 g"
+        },
+        {
+          "item": "Cornflour & maida batter",
+          "amount": "3/4 cup"
+        },
+        {
+          "item": "Garlic, ginger & spring onions",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Red chili-garlic chutney & soy sauce",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Tomato ketchup & vinegar",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Dip cauliflower florets in spiced cornflour-maida batter and deep-fry twice until extra crisp.",
+        "Prepare fiery chutney by blending soaked red chilies, garlic, tomato, vinegar, and salt.",
+        "Toss crispy gobi in sautéed garlic, onions, soy sauce, and red chili chutney; serve hot with extra chutney."
       ]
     }
   ],
