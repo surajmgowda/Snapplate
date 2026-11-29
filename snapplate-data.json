@@ -1,7 +1,74 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:11:12.216Z",
+  "updatedAt": "2026-11-29T09:12:31.740Z",
   "recipes": [
+    {
+      "name": "Crispy Onion Pakoda",
+      "cuisine": "Everyday",
+      "mealType": "Snack",
+      "isNonVeg": false,
+      "prepTime": "10 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "nutrition": {
+        "carbs": "35g",
+        "fat": "16g",
+        "kcal": 320,
+        "protein": "8g"
+      },
+      "ingredients": [
+        {
+          "item": "Thinly sliced onions",
+          "amount": "2 large"
+        },
+        {
+          "item": "Besan (Gram flour)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Rice flour",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Green chillies (chopped)",
+          "amount": "2"
+        },
+        {
+          "item": "Ajwain (Carom seeds)",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Red chilli powder",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Turmeric powder",
+          "amount": "1/4 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "To taste"
+        },
+        {
+          "item": "Cooking oil",
+          "amount": "For deep frying"
+        },
+        {
+          "item": "Curry leaves",
+          "amount": "1 sprig"
+        }
+      ],
+      "steps": [
+        "In a mixing bowl, combine sliced onions, green chillies, curry leaves, ajwain, red chilli powder, turmeric powder, and salt.",
+        "Squeeze the onions well with your hands to release their moisture.",
+        "Add besan and rice flour to the onion mixture and mix thoroughly without adding extra water.",
+        "Heat oil in a deep frying pan over medium heat.",
+        "Drop small portions of the onion mixture into the hot oil and fry until golden brown and crispy.",
+        "Drain on paper towels and serve hot with chutney or tea."
+      ],
+      "id": 1795943549477,
+      "favorite": false
+    },
     {
       "name": "Chicken Chukauni",
       "cuisine": "Everyday",
