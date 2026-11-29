@@ -711,7 +711,10 @@
       <div class="rounded-2xl bg-stone-900 dark:bg-black text-white p-4 space-y-3 border border-stone-800">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Kitchen Timer</p>
+            <div class="flex items-center gap-2">
+              <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Kitchen Timer</p>
+              <span id="timer-auto-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Auto-set</span>
+            </div>
             <p id="timer-display" class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-amber-400 mt-0.5">05:00</p>
           </div>
           <div class="flex items-center gap-2">
@@ -1382,8 +1385,10 @@
     const btnCookNext = document.getElementById("btn-cook-next");
     const cookIngredientsList = document.getElementById("cook-ingredients-list");
     const timerDisplay = document.getElementById("timer-display");
+    const timerAutoBadge = document.getElementById("timer-auto-badge");
     const btnTimerToggle = document.getElementById("btn-timer-toggle");
     const btnTimerReset = document.getElementById("btn-timer-reset");
+    let currentStepDefaultSeconds = 300;
 
     const shareModal = document.getElementById("share-modal");
     const shareModalTitle = document.getElementById("share-modal-title");
@@ -2680,6 +2685,42 @@
       timerDisplay.textContent = `${String(Math.floor(timerSeconds / 60)).padStart(2, "0")}:${String(timerSeconds % 60).padStart(2, "0")}`;
     }
     function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } btnTimerToggle.textContent = "Start"; }
+    function detectStepTimer(stepText) {
+      const text = String(stepText || "");
+      const m = text.match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+(?:\.\d+)?)?\s*(hours?|hrs?|hr|minutes?|mins?|min|seconds?|secs?|sec)\b/i);
+      if (!m) return null;
+      const val = parseFloat(m[1]);
+      if (!Number.isFinite(val) || val <= 0) return null;
+      const unit = m[2].toLowerCase();
+      if (unit.startsWith("h")) {
+        const secs = Math.min(7200, Math.round(val * 3600));
+        return { seconds: secs, label: `Auto-set: ${val} hr` };
+      }
+      if (unit.startsWith("m")) {
+        const secs = Math.min(7200, Math.round(val * 60));
+        return { seconds: secs, label: `Auto-set: ${val} min` };
+      }
+      const secs = Math.max(5, Math.min(7200, Math.round(val)));
+      return { seconds: secs, label: `Auto-set: ${val} sec` };
+    }
+
+    function applyAutoTimerForCurrentStep() {
+      stopTimer();
+      const stepText = activeCookRecipe?.steps?.[activeCookStepIndex] || "";
+      const detected = detectStepTimer(stepText);
+      if (detected) {
+        currentStepDefaultSeconds = detected.seconds;
+        timerSeconds = detected.seconds;
+        timerAutoBadge.textContent = detected.label;
+        timerAutoBadge.classList.remove("hidden");
+      } else {
+        currentStepDefaultSeconds = 300;
+        timerSeconds = 300;
+        timerAutoBadge.classList.add("hidden");
+      }
+      updateTimerDisplay();
+    }
+
     function renderCookStep() {
       if (!activeCookRecipe) return;
       const total = Math.max(1, activeCookRecipe.steps.length);
@@ -2691,9 +2732,10 @@
       cookStepText.textContent = activeCookRecipe.steps[activeCookStepIndex] || "Enjoy your meal!";
       btnCookPrev.disabled = activeCookStepIndex === 0;
       btnCookNext.textContent = num === total ? "Finish Cooking ✓" : "Next Step →";
+      applyAutoTimerForCurrentStep();
     }
     function openCookMode(recipe) {
-      activeCookRecipe = recipe; activeCookStepIndex = 0; stopTimer(); stopSpeech(); timerSeconds = 300; updateTimerDisplay();
+      activeCookRecipe = recipe; activeCookStepIndex = 0; stopTimer(); stopSpeech();
       const base = getBaseServings(recipe.servings), current = customServingsById[recipe.id] || base;
       cookMealBadge.textContent = `Cook Mode • ${recipe.mealType}`;
       cookDishName.textContent = recipe.name;
@@ -2722,7 +2764,7 @@
         if (timerSeconds <= 0) { stopTimer(); playTimerChime(); showToast("⏰ Kitchen timer finished!"); }
       }, 1000);
     });
-    btnTimerReset.addEventListener("click", () => { stopTimer(); timerSeconds = 300; updateTimerDisplay(); });
+    btnTimerReset.addEventListener("click", () => { stopTimer(); timerSeconds = currentStepDefaultSeconds; updateTimerDisplay(); });
     cookModal.addEventListener("click", (e) => {
       const add = e.target.closest("[data-timer-add]");
       if (add) { timerSeconds = Math.min(7200, timerSeconds + Number(add.getAttribute("data-timer-add"))); updateTimerDisplay(); return; }
