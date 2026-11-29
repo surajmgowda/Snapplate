@@ -1,12 +1,12 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:09:15.521Z",
+  "updatedAt": "2026-11-29T12:09:39.249Z",
   "recipes": [
     {
       "id": 1795953971596,
       "name": "Dry Gobi",
       "cuisine": "Everyday",
-      "mealType": "Dinner",
+      "mealType": "Snack",
       "isNonVeg": false,
       "favorite": false,
       "prepTime": "15 minutes",
