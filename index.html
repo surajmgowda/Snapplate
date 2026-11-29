@@ -39,8 +39,8 @@
 </head>
 <body class="bg-amber-50/50 dark:bg-stone-950 text-stone-800 dark:text-stone-100 min-h-screen pb-24 transition-colors duration-200">
 
-  <!-- TOP STICKY APP BAR -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+  <!-- TOP STICKY APP BAR (with Android edge-to-edge safe-area padding) -->
+  <header style="padding-top: max(env(safe-area-inset-top, 0px), 10px);" class="sticky top-0 z-30 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 shadow-sm flex items-center justify-center shrink-0">
@@ -474,7 +474,7 @@
   </main>
 
   <!-- THUMB-FRIENDLY MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800">
+  <nav style="padding-bottom: env(safe-area-inset-bottom, 0px);" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800">
     <div id="bottom-nav" class="max-w-4xl mx-auto grid grid-cols-5 px-1 py-1.5">
       <button type="button" data-nav="recipes" class="flex flex-col items-center justify-center py-1 rounded-xl text-amber-600 dark:text-amber-400 font-semibold transition cursor-pointer">
         <span class="text-lg leading-none">🍽️</span>
@@ -2161,18 +2161,45 @@
       showToast(`Updated "${target.name}"!`);
     });
 
-    // --- COOK MODE WITH VOICE READ-ALOUD & TIMER ---
+    // --- COOK MODE WITH NATIVE ANDROID + BROWSER VOICE READ-ALOUD & TIMER ---
     function stopSpeech() {
+      try {
+        if (window.Capacitor?.Plugins?.TextToSpeech) {
+          window.Capacitor.Plugins.TextToSpeech.stop().catch(() => {});
+        }
+      } catch (e) {}
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     }
-    function speakCurrentStep() {
+    async function speakCurrentStep() {
       if (!activeCookRecipe) return;
       stopSpeech();
-      if (!("speechSynthesis" in window)) { showToast("Voice read-aloud is not supported in this browser."); return; }
       const text = `Step ${activeCookStepIndex + 1}. ${activeCookRecipe.steps[activeCookStepIndex] || ""}`;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 0.96;
-      window.speechSynthesis.speak(utter);
+
+      // 1. Native Android/iOS Text-to-Speech via Capacitor plugin (works inside APK!)
+      if (window.Capacitor?.Plugins?.TextToSpeech) {
+        try {
+          await window.Capacitor.Plugins.TextToSpeech.speak({
+            text,
+            lang: "en-IN",
+            rate: 0.95,
+            pitch: 1.0,
+            volume: 1.0
+          });
+          return;
+        } catch (err) {
+          // Fall through to browser speechSynthesis if plugin fails
+        }
+      }
+
+      // 2. Standard browser SpeechSynthesis (works on Chrome/Safari GitHub Pages)
+      if ("speechSynthesis" in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 0.96;
+        window.speechSynthesis.speak(utter);
+        return;
+      }
+
+      showToast("Voice read-aloud requires the updated APK or Chrome browser.");
     }
     function playTimerChime() {
       try {
