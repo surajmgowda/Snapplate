@@ -1,7 +1,77 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:16:30.199Z",
+  "updatedAt": "2026-11-29T09:17:14.610Z",
   "recipes": [
+    {
+      "name": "Andhra Tomato Egg Curry",
+      "cuisine": "Andhra",
+      "mealType": "Lunch",
+      "isNonVeg": true,
+      "prepTime": "10 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "nutrition": {
+        "carbs": "15g",
+        "fat": "22g",
+        "kcal": 350,
+        "protein": "24g"
+      },
+      "ingredients": [
+        {
+          "item": "Eggs",
+          "amount": "4"
+        },
+        {
+          "item": "Onion",
+          "amount": "1 large, finely chopped"
+        },
+        {
+          "item": "Tomato",
+          "amount": "3 medium, chopped"
+        },
+        {
+          "item": "Ginger Garlic Paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Red Chilli Powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Turmeric Powder",
+          "amount": "1/2 teaspoon"
+        },
+        {
+          "item": "Coriander Powder",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Oil",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Salt",
+          "amount": "To taste"
+        },
+        {
+          "item": "Fresh Coriander",
+          "amount": "For garnish"
+        }
+      ],
+      "steps": [
+        "Boil the eggs, peel them, and make small slits on the surface.",
+        "Heat oil in a pan and lightly fry the boiled eggs with a pinch of turmeric and chilli powder until golden. Remove and set aside.",
+        "In the same pan, add chopped onions and sauté until translucent.",
+        "Add ginger garlic paste and sauté until the raw smell disappears.",
+        "Add chopped tomatoes, salt, and cook until they turn soft and mushy, and oil starts to separate.",
+        "Add turmeric powder, red chilli powder, and coriander powder. Mix well.",
+        "Pour in a half cup of water to create a gravy consistency and bring it to a simmer.",
+        "Gently slide the fried eggs into the boiling gravy, cover, and cook for 5 minutes.",
+        "Garnish with fresh coriander leaves and serve hot with rice or roti."
+      ],
+      "id": 1795943832460,
+      "favorite": false
+    },
     {
       "name": "Chicken Nizami",
       "cuisine": "North Indian",
