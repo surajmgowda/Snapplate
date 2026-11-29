@@ -430,18 +430,26 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="manual-diet" class="block text-sm font-medium text-stone-700 mb-1">Veg / Non-Veg</label>
+              <select id="manual-diet" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none">
+                <option value="auto">Auto-Detect</option>
+                <option value="veg">🟢 Veg</option>
+                <option value="nonveg">🔴 Non-Veg</option>
+              </select>
+            </div>
             <div>
               <label for="prep-time" class="block text-sm font-medium text-stone-700 mb-1">Prep Time</label>
-              <input id="prep-time" type="text" placeholder="e.g., 10 min" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="prep-time" type="text" placeholder="e.g., 10 min" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
             </div>
             <div>
               <label for="cook-time" class="block text-sm font-medium text-stone-700 mb-1">Cook Time</label>
-              <input id="cook-time" type="text" placeholder="e.g., 15 min" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="cook-time" type="text" placeholder="e.g., 15 min" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
             </div>
             <div>
               <label for="servings" class="block text-sm font-medium text-stone-700 mb-1">Servings</label>
-              <input id="servings" type="text" placeholder="e.g., 2" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="servings" type="text" placeholder="e.g., 2" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
             </div>
           </div>
 
@@ -594,7 +602,7 @@
       </div>
 
       <form id="edit-recipe-form" class="space-y-3" novalidate>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div class="sm:col-span-2">
             <label for="edit-name" class="block text-xs font-semibold text-stone-700 mb-1">Dish Name</label>
             <input id="edit-name" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs text-stone-900 focus:border-amber-500 focus:outline-none">
@@ -606,6 +614,13 @@
               <option value="Lunch">Lunch</option>
               <option value="Dinner">Dinner</option>
               <option value="Snack">Snack</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-diet" class="block text-xs font-semibold text-stone-700 mb-1">Diet</label>
+            <select id="edit-diet" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 focus:border-amber-500 focus:outline-none">
+              <option value="veg">🟢 Veg</option>
+              <option value="nonveg">🔴 Non-Veg</option>
             </select>
           </div>
         </div>
@@ -1590,18 +1605,38 @@
       }
     ];
 
+    // Automatically detect Non-Veg from dish name or ingredients
+    const NON_VEG_PATTERN = /\b(chicken|kodi|kori|murgh|mutton|lamb|goat|pork|pandi|beef|fish|chepala|salmon|tuna|prawn|prawns|shrimp|crab|lobster|egg|eggs|omelette|bhurji|meat|keema|bacon|ham|sausage|turkey|duck|seafood|anchovy|anchovies|squid|calamari)\b/i;
+
+    function detectIsNonVeg(name, ingredients) {
+      if (NON_VEG_PATTERN.test(String(name || ""))) return true;
+      if (Array.isArray(ingredients)) {
+        return ingredients.some((ing) => NON_VEG_PATTERN.test(String(ing?.item || ing || "")));
+      }
+      return false;
+    }
+
     // Load saved recipes from localStorage (wrapped safely in try/catch)
     function loadRecipes() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((r) => ({
+              ...r,
+              isNonVeg: typeof r.isNonVeg === "boolean" ? r.isNonVeg : detectIsNonVeg(r.name, r.ingredients)
+            }));
+          }
         }
       } catch (e) {
         // Storage blocked or unavailable; fall back to defaults
       }
-      return defaultRecipes.map((r) => ({ ...r, favorite: Boolean(r.favorite) }));
+      return defaultRecipes.map((r) => ({
+        ...r,
+        favorite: Boolean(r.favorite),
+        isNonVeg: typeof r.isNonVeg === "boolean" ? r.isNonVeg : detectIsNonVeg(r.name, r.ingredients)
+      }));
     }
 
     function persistRecipes() {
@@ -1783,6 +1818,7 @@
     const recipeForm = document.getElementById("recipe-form");
     const dishNameInput = document.getElementById("dish-name");
     const mealTypeInput = document.getElementById("meal-type");
+    const manualDietInput = document.getElementById("manual-diet");
     const prepTimeInput = document.getElementById("prep-time");
     const cookTimeInput = document.getElementById("cook-time");
     const servingsInput = document.getElementById("servings");
@@ -1823,6 +1859,7 @@
     const editRecipeForm = document.getElementById("edit-recipe-form");
     const editName = document.getElementById("edit-name");
     const editMeal = document.getElementById("edit-meal");
+    const editDiet = document.getElementById("edit-diet");
     const editPrep = document.getElementById("edit-prep");
     const editCook = document.getElementById("edit-cook");
     const editServings = document.getElementById("edit-servings");
@@ -1950,6 +1987,7 @@
       editingRecipeId = recipe.id;
       editName.value = recipe.name;
       editMeal.value = mealStyles[recipe.mealType] ? recipe.mealType : "Dinner";
+      editDiet.value = recipe.isNonVeg ? "nonveg" : "veg";
       editPrep.value = recipe.prepTime || "";
       editCook.value = recipe.cookTime || "";
       editServings.value = getBaseServings(recipe.servings);
@@ -2000,6 +2038,7 @@
 
       target.name = updatedName;
       target.mealType = editMeal.value;
+      target.isNonVeg = editDiet.value === "nonveg";
       target.prepTime = editPrep.value.trim() || "10 min";
       target.cookTime = editCook.value.trim() || "15 min";
       target.servings = String(Math.max(1, Number(editServings.value) || 2));
@@ -2862,6 +2901,7 @@
 {
   "name": "Dish name",
   "mealType": "Breakfast | Lunch | Dinner | Snack",
+  "isNonVeg": true or false,
   "prepTime": "e.g. 10 min",
   "cookTime": "e.g. 20 min",
   "servings": "e.g. 2",
@@ -2877,15 +2917,18 @@
       ];
 
       const parsed = await callGeminiJson(apiKey, [{ parts }]);
+      const normIngredients = Array.isArray(parsed.ingredients) && parsed.ingredients.length
+        ? parsed.ingredients.map((i) => ({ item: i.item || String(i), amount: i.amount || "As needed" }))
+        : [{ item: "See screenshot", amount: "—" }];
+      const normName = parsed.name || "Untitled Recipe";
       return {
-        name: parsed.name || "Untitled Recipe",
+        name: normName,
         mealType: mealStyles[parsed.mealType] ? parsed.mealType : "Dinner",
+        isNonVeg: typeof parsed.isNonVeg === "boolean" ? parsed.isNonVeg : detectIsNonVeg(normName, normIngredients),
         prepTime: parsed.prepTime || "10 min",
         cookTime: parsed.cookTime || "15 min",
         servings: String(parsed.servings || "2"),
-        ingredients: Array.isArray(parsed.ingredients) && parsed.ingredients.length
-          ? parsed.ingredients.map((i) => ({ item: i.item || String(i), amount: i.amount || "As needed" }))
-          : [{ item: "See screenshot", amount: "—" }],
+        ingredients: normIngredients,
         steps: Array.isArray(parsed.steps) && parsed.steps.length
           ? parsed.steps
           : ["Prepare ingredients and cook as shown in screenshot."]
@@ -2949,6 +2992,9 @@
       const savedRecipe = {
         ...pendingChart,
         id: Date.now(),
+        isNonVeg: typeof pendingChart.isNonVeg === "boolean"
+          ? pendingChart.isNonVeg
+          : detectIsNonVeg(pendingChart.name, pendingChart.ingredients),
         servings: String(pendingChartServings),
         ingredients: pendingChart.ingredients.map((row) => ({
           item: row.item,
@@ -3224,6 +3270,9 @@ Return ONLY valid JSON with this exact shape:
       const savedRecipe = {
         ...pendingPantryRecipe,
         id: Date.now(),
+        isNonVeg: typeof pendingPantryRecipe.isNonVeg === "boolean"
+          ? pendingPantryRecipe.isNonVeg
+          : detectIsNonVeg(pendingPantryRecipe.name, pendingPantryRecipe.ingredients),
         servings: String(pendingPantryServings),
         ingredients: pendingPantryRecipe.ingredients.map((row) => ({
           item: row.item,
@@ -3258,14 +3307,21 @@ Return ONLY valid JSON with this exact shape:
         .map((s) => s.replace(/^step\s*\d+\s*[:.-]?\s*/i, "").trim())
         .filter((s) => s.length > 0);
 
+      const manualIngObjects = rawIngredients.map((item) => ({ item, amount: "As needed" }));
+      const dietChoice = manualDietInput.value;
+      const resolvedNonVeg = dietChoice === "nonveg"
+        ? true
+        : (dietChoice === "veg" ? false : detectIsNonVeg(name, manualIngObjects));
+
       const newRecipe = {
         id: Date.now(),
         name,
         mealType,
+        isNonVeg: resolvedNonVeg,
         prepTime: prepTimeInput.value.trim() || "10 min",
         cookTime: cookTimeInput.value.trim() || "15 min",
         servings: servingsInput.value.trim() || "2",
-        ingredients: rawIngredients.map((item) => ({ item, amount: "As needed" })),
+        ingredients: manualIngObjects,
         steps: rawSteps.length > 0 ? rawSteps : ["Prep and measure all ingredients.", "Cook on medium heat until done.", "Season to taste and serve warm."]
       };
 
