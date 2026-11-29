@@ -1,7 +1,170 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:17:19.274Z",
+  "updatedAt": "2026-11-29T09:36:07.041Z",
   "recipes": [
+    {
+      "name": "Chicken 65 Biryani",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "isNonVeg": true,
+      "prepTime": "30 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "45g",
+        "fat": "18g",
+        "kcal": 550,
+        "protein": "32g"
+      },
+      "ingredients": [
+        {
+          "item": "boneless chicken",
+          "amount": "500g"
+        },
+        {
+          "item": "turmeric powder",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "red chilli powder",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "coriander powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "pepper powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "ginger garlic paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "lemon juice",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "egg",
+          "amount": "1"
+        },
+        {
+          "item": "maida",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "cornflour",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "dark soy sauce",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "basmati rice",
+          "amount": "2 cups"
+        },
+        {
+          "item": "cumin seeds",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "cloves",
+          "amount": "3"
+        },
+        {
+          "item": "cinnamon sticks",
+          "amount": "2"
+        },
+        {
+          "item": "mace",
+          "amount": "1"
+        },
+        {
+          "item": "star anise",
+          "amount": "1"
+        },
+        {
+          "item": "cardamoms",
+          "amount": "3"
+        },
+        {
+          "item": "mint and coriander leaves",
+          "amount": "as required"
+        },
+        {
+          "item": "lemon juice",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "salt",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "oil",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "ghee",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "onions",
+          "amount": "2 sliced"
+        },
+        {
+          "item": "tomatoes",
+          "amount": "as required"
+        },
+        {
+          "item": "green chillies",
+          "amount": "3"
+        },
+        {
+          "item": "red chilli powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "ginger garlic paste",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "mint and coriander leaves",
+          "amount": "a handful each"
+        },
+        {
+          "item": "curd",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "fried onions",
+          "amount": "a handful"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken with turmeric powder, red chilli powder, coriander powder, cumin powder, garam masala, pepper powder, ginger garlic paste, lemon juice, egg, maida, cornflour, salt, and dark soy sauce for 30 minutes, then deep fry until golden and crispy.",
+        "Boil water with cumin seeds, cloves, cinnamon sticks, mace, star anise, cardamoms, mint and coriander leaves, lemon juice, and salt. Add soaked basmati rice, cook until 80-90% done, drain, and set aside.",
+        "Heat oil and ghee in a pan, sauté sliced onions until golden brown, then add tomatoes, green chillies, red chilli powder, and ginger garlic paste.",
+        "Add mint and coriander leaves, curd, and salt to the pan, cooking until the oil separates, then mix in the fried Chicken 65 and fried onions.",
+        "Layer the prepared chicken masala with the parboiled rice in a pot, topping with saffron water and more fried onions.",
+        "Place the biryani pot over a dosa tawa and cook on low flame for 20 minutes using the dum method."
+      ],
+      "id": 1795944964298,
+      "favorite": false
+    },
     {
       "name": "Andhra Tomato Egg Curry",
       "cuisine": "Andhra",
