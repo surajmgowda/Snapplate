@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:25.021Z",
+  "updatedAt": "2026-11-29T13:19:32.701Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -24929,7 +24929,7 @@
       "item": "Baking Soda",
       "amount": "1/4 tsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.6711,
@@ -24950,7 +24950,7 @@
       "item": "Oil (Marination)",
       "amount": "2 tsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.1777,
