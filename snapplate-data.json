@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:32.701Z",
+  "updatedAt": "2026-11-29T13:19:44.645Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -24971,28 +24971,28 @@
       "item": "Garlic (Assembly)",
       "amount": "5-6 nos.",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.3223,
       "item": "Ginger (Assembly)",
       "amount": "1 inch",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.5625,
       "item": "Spring Onion whites",
       "amount": "1 tbsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.8281,
       "item": "Onion",
       "amount": "2 nos.",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.8452,
