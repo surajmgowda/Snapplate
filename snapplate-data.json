@@ -1,7 +1,114 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T09:15:27.637Z",
+  "updatedAt": "2026-11-29T09:16:24.389Z",
   "recipes": [
+    {
+      "name": "Chicken Nizami",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "40 min",
+      "cookTime": "35 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "14g",
+        "fat": "32g",
+        "kcal": 480,
+        "protein": "38g"
+      },
+      "ingredients": [
+        {
+          "item": "Chicken",
+          "amount": "1 kg"
+        },
+        {
+          "item": "Thick curd",
+          "amount": "200 g"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Kashmiri red chilli powder",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Coriander powder",
+          "amount": "2 tsp"
+        },
+        {
+          "item": "Cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Turmeric",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "Garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Oil",
+          "amount": "4 tbsp"
+        },
+        {
+          "item": "Onions",
+          "amount": "3 medium"
+        },
+        {
+          "item": "Cashews",
+          "amount": "15-18"
+        },
+        {
+          "item": "Pistachios",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Bay leaf",
+          "amount": "1"
+        },
+        {
+          "item": "Green cardamom",
+          "amount": "4"
+        },
+        {
+          "item": "Black cardamom",
+          "amount": "1"
+        },
+        {
+          "item": "Cloves",
+          "amount": "4"
+        },
+        {
+          "item": "Cinnamon",
+          "amount": "1-inch piece"
+        },
+        {
+          "item": "Black peppercorns",
+          "amount": "6-8"
+        },
+        {
+          "item": "Water",
+          "amount": "1 cup"
+        }
+      ],
+      "steps": [
+        "Marinate chicken with curd, ginger-garlic paste, chilli powder, coriander powder, cumin powder, turmeric, garam masala, salt, and 1 tbsp oil for 30 minutes.",
+        "Caramelise thinly sliced onions until deep golden brown, then cool and grind with cashews, pistachios, and water into a smooth paste. Mix paste into the marinated chicken.",
+        "Heat 3 tbsp oil or ghee in a deep pan and add whole spices (bay leaf, cardamoms, cloves, cinnamon, peppercorns).",
+        "Add the chicken mixture to the pan and cook uncovered for 5 to 7 minutes, stirring occasionally.",
+        "Cover and cook on medium-low heat for 20 to 25 minutes until the chicken is tender and oil separates.",
+        "Add a little water if the gravy is too thick, simmer for 5 minutes, and garnish with fresh coriander."
+      ],
+      "id": 1795943781935,
+      "favorite": false
+    },
     {
       "name": "Crispy Onion Pakoda",
       "cuisine": "Everyday",
