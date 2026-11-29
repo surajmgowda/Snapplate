@@ -88,13 +88,23 @@
           <h2 class="text-xl font-bold text-stone-900 dark:text-white">Your Recipes</h2>
           <p id="recipe-count" class="text-xs text-stone-500 dark:text-stone-400">35 recipes</p>
         </div>
-        <button
-          id="btn-open-manual"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-amber-700 transition cursor-pointer"
-        >
-          + Add Recipe
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-surprise-me"
+            type="button"
+            title="Pick a random recipe matching your current filters"
+            class="inline-flex items-center gap-1 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 px-3 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition cursor-pointer"
+          >
+            🎲 Surprise Me
+          </button>
+          <button
+            id="btn-open-manual"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-amber-700 transition cursor-pointer"
+          >
+            + Add Recipe
+          </button>
+        </div>
       </div>
 
       <!-- Search & Smart Filter Card -->
@@ -675,7 +685,10 @@
     <div class="bg-white dark:bg-stone-900 rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 max-w-xl w-full p-5 sm:p-6 space-y-4 my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="cook-meal-badge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 mb-1">Cook Mode</span>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="cook-meal-badge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">Cook Mode</span>
+            <span id="cook-wake-badge" class="hidden inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">☀️ Screen Awake</span>
+          </div>
           <h3 id="cook-dish-name" class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white leading-tight"></h3>
           <p id="cook-meta" class="text-xs text-stone-500 dark:text-stone-400 mt-0.5"></p>
         </div>
@@ -1342,6 +1355,7 @@
     const btnClearGrocery = document.getElementById("btn-clear-grocery");
 
     const manualModal = document.getElementById("manual-modal");
+    const btnSurpriseMe = document.getElementById("btn-surprise-me");
     const btnOpenManual = document.getElementById("btn-open-manual");
     const btnCloseManual = document.getElementById("btn-close-manual");
     const btnCancelManual = document.getElementById("btn-cancel-manual");
@@ -1374,6 +1388,8 @@
     const cookModal = document.getElementById("cook-modal");
     const btnCloseCook = document.getElementById("btn-close-cook");
     const cookMealBadge = document.getElementById("cook-meal-badge");
+    const cookWakeBadge = document.getElementById("cook-wake-badge");
+    let wakeLockSentinel = null;
     const cookDishName = document.getElementById("cook-dish-name");
     const cookMeta = document.getElementById("cook-meta");
     const cookStepLabel = document.getElementById("cook-step-label");
@@ -2128,6 +2144,22 @@
 
     // --- MANUAL ADD MODAL ---
     function closeManualModal() { manualModal.classList.add("hidden"); formMessage.classList.add("hidden"); }
+    btnSurpriseMe.addEventListener("click", () => {
+      const pool = getFilteredRecipes();
+      if (pool.length === 0) {
+        showToast("No recipes match your current filters—try resetting filters!");
+        return;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      searchQuery = pick.name;
+      searchInput.value = pick.name;
+      visibleLimit = 24;
+      expandedRecipeIds.add(pick.id);
+      renderRecipes();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`🎲 Surprise pick: ${pick.name}!`);
+    });
+
     btnOpenManual.addEventListener("click", () => { manualModal.classList.remove("hidden"); dishNameInput.focus(); });
     btnCloseManual.addEventListener("click", closeManualModal);
     btnCancelManual.addEventListener("click", closeManualModal);
@@ -2360,9 +2392,26 @@
                     <div>
                       <div class="flex items-center justify-between mb-1.5">
                         <p class="text-[11px] font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">Stepwise Steps</p>
-                        <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${doneSet.size}/${recipe.steps.length} done</span>
+                        <div class="flex items-center gap-2">
+                          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(recipe.name + ' recipe')}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline">▶ Watch Video</a>
+                          <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${doneSet.size}/${recipe.steps.length} done</span>
+                        </div>
                       </div>
                       <ol class="space-y-1.5">${stepsHtml}</ol>
+                    </div>
+
+                    <!-- Personal Rating & Kitchen Notes -->
+                    <div class="rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700 p-2.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-stone-600 dark:text-stone-300">My Rating &amp; Notes</span>
+                        <div class="flex items-center gap-0.5">
+                          ${[1, 2, 3, 4, 5].map((star) => `<button type="button" data-rate-id="${recipe.id}" data-rate-val="${star}" class="text-sm leading-none px-0.5 cursor-pointer ${(recipe.rating || 0) >= star ? "text-amber-500" : "text-stone-300 dark:text-stone-600"}">★</button>`).join("")}
+                        </div>
+                      </div>
+                      <div class="flex gap-1.5">
+                        <input type="text" data-note-input="${recipe.id}" value="${escapeHtml(recipe.note || "")}" placeholder="Add a cooking tweak (e.g. less spicy next time)..." class="flex-1 rounded-lg border border-stone-200 dark:border-stone-600 bg-white dark:bg-stone-900 px-2.5 py-1.5 text-xs text-stone-800 dark:text-stone-100 focus:border-amber-500 focus:outline-none">
+                        <button type="button" data-save-note="${recipe.id}" class="rounded-lg bg-stone-900 dark:bg-amber-500 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-stone-950 cursor-pointer">Save</button>
+                      </div>
                     </div>
                   </div>
                 ` : ""}
@@ -2545,6 +2594,33 @@
         if (completedStepsByRecipe[rid].has(sidx)) completedStepsByRecipe[rid].delete(sidx); else completedStepsByRecipe[rid].add(sidx);
         renderRecipes(); return;
       }
+      const rateBtn = event.target.closest("[data-rate-id]");
+      if (rateBtn) {
+        const rid = Number(rateBtn.getAttribute("data-rate-id"));
+        const val = Number(rateBtn.getAttribute("data-rate-val"));
+        const r = recipes.find((x) => x.id === rid);
+        if (r) {
+          r.rating = r.rating === val ? 0 : val;
+          saveJson(STORAGE_KEY, recipes);
+          renderRecipes();
+          showToast(r.rating ? `Rated "${r.name}" ${r.rating}★` : "Rating cleared.");
+        }
+        return;
+      }
+
+      const saveNoteBtn = event.target.closest("[data-save-note]");
+      if (saveNoteBtn) {
+        const rid = Number(saveNoteBtn.getAttribute("data-save-note"));
+        const input = recipeList.querySelector(`[data-note-input="${rid}"]`);
+        const r = recipes.find((x) => x.id === rid);
+        if (r && input) {
+          r.note = input.value.trim();
+          saveJson(STORAGE_KEY, recipes);
+          showToast(r.note ? "Kitchen note saved ✓" : "Note cleared.");
+        }
+        return;
+      }
+
       const favBtn = event.target.closest("[data-fav-id]");
       if (favBtn) {
         const r = recipes.find((x) => x.id === Number(favBtn.getAttribute("data-fav-id")));
@@ -2734,6 +2810,23 @@
       btnCookNext.textContent = num === total ? "Finish Cooking ✓" : "Next Step →";
       applyAutoTimerForCurrentStep();
     }
+    async function requestCookWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          cookWakeBadge.classList.remove("hidden");
+          wakeLockSentinel.addEventListener("release", () => cookWakeBadge.classList.add("hidden"));
+        }
+      } catch (e) {
+        cookWakeBadge.classList.add("hidden");
+      }
+    }
+    function releaseCookWakeLock() {
+      try {
+        if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; }
+      } catch (e) {}
+      cookWakeBadge.classList.add("hidden");
+    }
     function openCookMode(recipe) {
       activeCookRecipe = recipe; activeCookStepIndex = 0; stopTimer(); stopSpeech();
       const base = getBaseServings(recipe.servings), current = customServingsById[recipe.id] || base;
@@ -2743,8 +2836,9 @@
       cookIngredientsList.innerHTML = recipe.ingredients.map((i) => `<li class="flex justify-between gap-2 border-b border-stone-200/60 dark:border-stone-700 pb-1"><span>${escapeHtml(i.item)}</span><strong>${escapeHtml(scaleAmount(i.amount, base, current))}</strong></li>`).join("");
       renderCookStep();
       cookModal.classList.remove("hidden");
+      requestCookWakeLock();
     }
-    function closeCookMode() { stopTimer(); stopSpeech(); activeCookRecipe = null; cookModal.classList.add("hidden"); }
+    function closeCookMode() { stopTimer(); stopSpeech(); releaseCookWakeLock(); activeCookRecipe = null; cookModal.classList.add("hidden"); }
     btnCloseCook.addEventListener("click", closeCookMode);
     cookModal.addEventListener("click", (e) => { if (e.target === cookModal) closeCookMode(); });
     btnReadAloud.addEventListener("click", speakCurrentStep);
@@ -2810,8 +2904,8 @@
         const r = recipes.find((x) => x.id === Number(id));
         if (!r) return;
         const base = getBaseServings(r.servings), cur = customServingsById[r.id] || base;
-        r.ingredients.forEach((ing, iIdx) => {
-          groceryList.push({ id: now + rIdx * 100 + iIdx + Math.random(), item: ing.item, amount: scaleAmount(ing.amount, base, cur), fromRecipe: `Plan: ${r.name}`, checked: false });
+        r.ingredients.forEach((ing) => {
+          mergeGroceryEntry(ing.item, scaleAmount(ing.amount, base, cur), `Plan: ${r.name}`);
           count += 1;
         });
       });
@@ -2844,12 +2938,32 @@
         </div>
       `).join("");
     }
+    function mergeGroceryEntry(itemName, scaledAmt, sourceLabel) {
+      const norm = String(itemName || "").trim().toLowerCase();
+      const existing = groceryList.find((g) => !g.checked && String(g.item || "").trim().toLowerCase() === norm);
+      if (existing) {
+        if (scaledAmt && !String(existing.amount || "").includes(scaledAmt)) {
+          existing.amount = `${existing.amount} + ${scaledAmt}`;
+        }
+        if (sourceLabel && !String(existing.fromRecipe || "").includes(sourceLabel)) {
+          existing.fromRecipe = existing.fromRecipe ? `${existing.fromRecipe}, ${sourceLabel}` : sourceLabel;
+        }
+        return false;
+      }
+      groceryList.push({ id: Date.now() + Math.random(), item: itemName, amount: scaledAmt, fromRecipe: sourceLabel, checked: false });
+      return true;
+    }
+
     function addRecipeToGroceryList(recipe) {
-      const base = getBaseServings(recipe.servings), cur = customServingsById[recipe.id] || base, now = Date.now();
-      recipe.ingredients.forEach((ing, i) => groceryList.push({ id: now + i + Math.random(), item: ing.item, amount: scaleAmount(ing.amount, base, cur), fromRecipe: `${recipe.name} (${cur} srv)`, checked: false }));
+      const base = getBaseServings(recipe.servings), cur = customServingsById[recipe.id] || base;
+      let added = 0, merged = 0;
+      recipe.ingredients.forEach((ing) => {
+        if (mergeGroceryEntry(ing.item, scaleAmount(ing.amount, base, cur), `${recipe.name} (${cur} srv)`)) added += 1;
+        else merged += 1;
+      });
       saveJson(GROCERY_STORAGE_KEY, groceryList);
       renderGroceryList();
-      showToast(`Added ${recipe.ingredients.length} items from "${recipe.name}"!`);
+      showToast(merged > 0 ? `Added ${added} new & merged ${merged} items from "${recipe.name}"!` : `Added ${added} items from "${recipe.name}"!`);
     }
     groceryAddForm.addEventListener("submit", (e) => {
       e.preventDefault();
