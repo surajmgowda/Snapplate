@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:17.268Z",
+  "updatedAt": "2026-11-29T13:19:25.021Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -24852,7 +24852,7 @@
       "item": "Light Soy Sauce (Sauce)",
       "amount": "1 tbsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.5122,
@@ -24866,21 +24866,21 @@
       "item": "Salt",
       "amount": "to taste",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.91,
       "item": "Sugar",
       "amount": "1/2 tsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.511,
       "item": "Water",
       "amount": "1/4 cup",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.6497,
@@ -24894,14 +24894,14 @@
       "item": "GG Paste",
       "amount": "1 tbsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.5554,
       "item": "Light Soy Sauce (Marination)",
       "amount": "1/2 tbsp",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.9106,
