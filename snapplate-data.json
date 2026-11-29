@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:09:08.827Z",
+  "updatedAt": "2026-11-29T12:09:15.521Z",
   "recipes": [
     {
       "id": 1795953971596,
@@ -15921,84 +15921,6 @@
       ]
     }
   ],
-  "groceryList": [
-    {
-      "id": 1795954130597.8367,
-      "item": "Cauliflower",
-      "amount": "1 medium head, cut into florets",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795954130597.005,
-      "item": "Vegetable Oil",
-      "amount": "2 tablespoons",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.5667,
-      "item": "Cumin Seeds",
-      "amount": "1 teaspoon",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795954130597.2825,
-      "item": "Onion",
-      "amount": "1 medium, finely chopped",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.0906,
-      "item": "Ginger-Garlic Paste",
-      "amount": "1 tablespoon",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.2397,
-      "item": "Tomato",
-      "amount": "1 medium, chopped",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795954130597.278,
-      "item": "Turmeric Powder",
-      "amount": "0.5 teaspoon",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.7136,
-      "item": "Red Chili Powder",
-      "amount": "1 teaspoon",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.164,
-      "item": "Garam Masala",
-      "amount": "0.5 teaspoon",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": true
-    },
-    {
-      "id": 1795954130597.9187,
-      "item": "Salt",
-      "amount": "1 teaspoon or to taste",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795954130597.4019,
-      "item": "Fresh Coriander",
-      "amount": "2 tablespoons, chopped",
-      "fromRecipe": "Dry Gobi (4 srv)",
-      "checked": false
-    }
-  ],
+  "groceryList": [],
   "mealPlan": {}
 }
