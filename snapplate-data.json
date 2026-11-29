@@ -1,7 +1,96 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:45:24.347Z",
+  "updatedAt": "2026-11-29T12:48:26.655Z",
   "recipes": [
+    {
+      "name": "Easy Pan Tandoori Chicken",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "8g",
+        "fat": "14g",
+        "kcal": 320,
+        "protein": "38g"
+      },
+      "ingredients": [
+        {
+          "item": "thick yogurt",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "garlic paste",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "ginger paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Kashmiri red chili powder",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "red chili powder",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "coriander powder",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "turmeric powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "chaat masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "black pepper powder",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "tandoori masala",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "lime juice",
+          "amount": "1 lime"
+        },
+        {
+          "item": "kasuri methi",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "salt",
+          "amount": "to taste"
+        }
+      ],
+      "steps": [
+        "Mix all the marinade ingredients together in a large bowl until well combined and smooth.",
+        "Add the chicken pieces and coat them thoroughly with the marinade, ensuring every piece is covered.",
+        "Cover the bowl and refrigerate for at least 30 minutes to let the flavors absorb.",
+        "Heat a little oil in a pan on medium heat and transfer the marinated chicken into the pan.",
+        "Add 1 to 2 tablespoons of butter for extra flavor, cover the pan with a lid, and cook on medium heat for 10 minutes, stirring occasionally.",
+        "Remove the lid once the chicken has released its natural moisture and is cooked through.",
+        "Turn the heat up to high and cook until the excess moisture reduces and the oil separates, keeping a little semi-gravy in the pan.",
+        "Garnish the dish with freshly chopped coriander leaves and serve hot with roti, naan, or rice."
+      ],
+      "id": 1795956505120,
+      "favorite": false
+    },
     {
       "id": 1795954964074,
       "name": "Chicken Loaded Fries",
