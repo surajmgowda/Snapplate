@@ -1,0 +1,185 @@
+name: Build & Publish SnapPlate (APK + GitHub Pages)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Ensure consistent Android debug keystore (enables in-place updates)
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=SnapPlate Debug,O=SnapPlate,C=IN"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add debug.keystore
+            git commit -m "Add consistent debug keystore for in-place APK updates"
+            git push
+          fi
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+
+      - name: Auto-generate Capacitor project
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp "index.html" "www/index.html"
+          elif [ -f "www/index.html" ]; then
+            echo "Using existing www/index.html"
+          else
+            HTML_SRC=$(find . -maxdepth 2 -type f -iname "*.html" ! -path "./android/*" ! -path "./node_modules/*" ! -path "./site/*" | head -n 1)
+            if [ -z "$HTML_SRC" ]; then
+              echo "ERROR: No .html file found in repository!"
+              exit 1
+            fi
+            cp "$HTML_SRC" "www/index.html"
+          fi
+
+          cat << 'EOF' > package.json
+          {
+            "name": "snapplate",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^8.0.0",
+              "@capacitor-community/text-to-speech": "^8.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/android": "^8.0.0",
+              "@capacitor/cli": "^8.0.0"
+            }
+          }
+          EOF
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.snapplate.app",
+            "appName": "SnapPlate",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Build Android APK (Auto-Version + Custom SnapPlate Logo)
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+          # 1. Auto-increment Android versionCode & versionName
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+
+          # 2. Apply custom SnapPlate logo (uses logo.jpg/logo.png or extracts embedded logo from index.html)
+          python3 -m pip install --quiet pillow || true
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#EA580C</color>
+          </resources>
+          EOF
+
+          python3 - << 'PYEOF'
+          import base64, glob, io, os, re
+          from PIL import Image
+
+          img = None
+          for pat in ["logo.png", "logo.jpg", "logo.jpeg", "Logo.*", "icon.png", "icon.jpg"]:
+              matches = glob.glob(pat)
+              if matches:
+                  img = Image.open(matches[0]).convert("RGB")
+                  w, h = img.size
+                  m = int(min(w, h) * 0.075)
+                  img = img.crop((m, m, w - m, h - m))
+                  print("Using repo logo file:", matches[0])
+                  break
+
+          if img is None:
+              html = open("www/index.html", "r", encoding="utf-8").read()
+              match = re.search(r'data:image/(?:jpeg|png);base64,([A-Za-z0-9+/=]+)', html)
+              if match:
+                  img = Image.open(io.BytesIO(base64.b64decode(match.group(1)))).convert("RGB")
+                  print("Using embedded SnapPlate logo from index.html!")
+
+          if img is not None:
+              for density, sz, fg_sz in [("mdpi",48,108),("hdpi",72,162),("xhdpi",96,216),("xxhdpi",144,324),("xxxhdpi",192,432)]:
+                  d = f"android/app/src/main/res/mipmap-{density}"
+                  os.makedirs(d, exist_ok=True)
+                  icon = img.resize((sz, sz), Image.LANCZOS)
+                  icon.save(f"{d}/ic_launcher.png", "PNG")
+                  icon.save(f"{d}/ic_launcher_round.png", "PNG")
+                  fg_canvas = Image.new("RGBA", (fg_sz, fg_sz), (234, 88, 12, 255))
+                  inner = int(fg_sz * 0.72)
+                  pad = (fg_sz - inner) // 2
+                  fg_canvas.paste(img.resize((inner, inner), Image.LANCZOS), (pad, pad))
+                  fg_canvas.save(f"{d}/ic_launcher_foreground.png", "PNG")
+          PYEOF
+
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../SnapPlate.apk
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" SnapPlate.apk --clobber
+          else
+            gh release create "$TAG" SnapPlate.apk \
+              --title "SnapPlate Latest APK" \
+              --notes "Automated SnapPlate Android APK build (v1.0.${{ github.run_number }})."
+          fi
+
+      - name: Prepare GitHub Pages site (Live App + Direct APK Download)
+        run: |
+          mkdir -p site
+          cp "www/index.html" "site/index.html"
+          cp "SnapPlate.apk" "site/SnapPlate.apk"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy-pages:
+    needs: build-and-release
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        
