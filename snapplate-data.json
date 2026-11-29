@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:55.831Z",
+  "updatedAt": "2026-11-29T13:20:04.239Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -25005,13 +25005,6 @@
       "id": 1795958344632.0413,
       "item": "Cornflour Slurry",
       "amount": "2-3 tbsp",
-      "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
-    },
-    {
-      "id": 1795958344632.1265,
-      "item": "Spring Onion Greens",
-      "amount": "to garnish",
       "fromRecipe": "Dragon Chicken (3 srv)",
       "checked": false
     }
