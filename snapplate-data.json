@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:19:08.622Z",
+  "updatedAt": "2026-11-29T13:19:17.268Z",
   "recipes": [
     {
       "name": "Dragon Chicken",
@@ -24838,14 +24838,14 @@
       "item": "Garlic (Sauce)",
       "amount": "5-6 nos.",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.9675,
       "item": "Ginger (Sauce)",
       "amount": "1 inch",
       "fromRecipe": "Dragon Chicken (3 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1795958344632.723,
