@@ -1,7 +1,79 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:05:53.826Z",
+  "updatedAt": "2026-11-29T12:06:14.670Z",
   "recipes": [
+    {
+      "id": 1795953971596,
+      "name": "Dry Gobi",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": false,
+      "favorite": false,
+      "prepTime": "15 minutes",
+      "cookTime": "20 minutes",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "12g",
+        "fat": "7g",
+        "kcal": 115,
+        "protein": "3g"
+      },
+      "ingredients": [
+        {
+          "item": "Cauliflower",
+          "amount": "1 medium head, cut into florets"
+        },
+        {
+          "item": "Vegetable Oil",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Cumin Seeds",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Onion",
+          "amount": "1 medium, finely chopped"
+        },
+        {
+          "item": "Ginger-Garlic Paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Tomato",
+          "amount": "1 medium, chopped"
+        },
+        {
+          "item": "Turmeric Powder",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Red Chili Powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Garam Masala",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Salt",
+          "amount": "1 teaspoon or to taste"
+        },
+        {
+          "item": "Fresh Coriander",
+          "amount": "2 tablespoons, chopped"
+        }
+      ],
+      "steps": [
+        "Soak the cauliflower florets in warm salted water for 10 minutes, then drain and pat dry.",
+        "Heat oil in a pan over medium heat and add the cumin seeds, letting them sputter for a few seconds.",
+        "Add the chopped onions and sauté until translucent, then stir in the ginger-garlic paste and cook for another minute.",
+        "Add the chopped tomatoes, turmeric powder, red chili powder, and salt, cooking until the tomatoes turn soft and oil begins to separate.",
+        "Add the cauliflower florets to the pan, tossing well to coat them thoroughly with the spice mixture.",
+        "Cover the pan with a lid and cook on low-medium heat for 10 to 12 minutes, stirring occasionally, until the cauliflower is tender yet slightly crisp.",
+        "Sprinkle garam masala and fresh coriander on top, give it a final mix, and serve hot."
+      ]
+    },
     {
       "name": "Chicken 65 Biryani",
       "cuisine": "North Indian",
