@@ -1,7 +1,77 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T12:04:22.114Z",
+  "updatedAt": "2026-11-29T12:04:31.165Z",
   "recipes": [
+    {
+      "id": 1795953868253,
+      "name": "Dry Gobi with Green Chutney",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": false,
+      "favorite": false,
+      "prepTime": "20 minutes",
+      "cookTime": "15 minutes",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "22g",
+        "fat": "9g",
+        "kcal": 180,
+        "protein": "4g"
+      },
+      "ingredients": [
+        {
+          "item": "Cauliflower florets",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Fresh coriander leaves",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Fresh mint leaves",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Green chilies",
+          "amount": "2"
+        },
+        {
+          "item": "Ginger",
+          "amount": "1 inch"
+        },
+        {
+          "item": "Garlic cloves",
+          "amount": "3"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Cornflour",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "All-purpose flour",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "Oil",
+          "amount": "2 tablespoons"
+        }
+      ],
+      "steps": [
+        "Blanch the cauliflower florets in hot salted water for 3 minutes, then drain and pat dry completely.",
+        "In a blender, combine coriander leaves, mint leaves, green chilies, ginger, garlic, lemon juice, and a pinch of salt to form a smooth green chutney.",
+        "In a large bowl, toss the dried cauliflower florets with cornflour, all-purpose flour, and a tablespoon of the prepared green chutney until evenly coated.",
+        "Heat oil in a pan over medium-high heat and shallow-fry the coated cauliflower florets until golden brown and crispy on the outside. Remove and drain excess oil.",
+        "In a separate pan, toss the crispy cauliflower with the remaining green chutney on low heat for 1 minute until well combined and dry. Serve hot."
+      ]
+    },
     {
       "id": 1795953860580,
       "name": "Dry Gobi with Green Chutney",
