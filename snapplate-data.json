@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T07:22:19.607Z",
+  "updatedAt": "2026-11-30T07:22:54.729Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -82,7 +82,7 @@
         "Serve hot garnished with chopped fresh coriander leaves, accompanied by coconut chutney and hot tea."
       ],
       "id": 1796013296949,
-      "favorite": true
+      "favorite": false
     },
     {
       "name": "Chicken Angara",
@@ -1355,7 +1355,7 @@
       "prepTime": "20 min",
       "cookTime": "30 min",
       "servings": "4",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 550,
         "protein": "32g",
@@ -3392,7 +3392,7 @@
       "prepTime": "25 min",
       "cookTime": "35 min",
       "servings": "4",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 560,
         "protein": "33g",
@@ -3474,7 +3474,7 @@
       "prepTime": "25 min",
       "cookTime": "40 min",
       "servings": "4",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 610,
         "protein": "32g",
