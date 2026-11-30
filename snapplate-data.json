@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T04:35:28.442Z",
+  "updatedAt": "2026-11-30T04:35:36.400Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -25048,14 +25048,14 @@
       "item": "salt",
       "amount": "1 tsp",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.3347,
       "item": "baking soda",
       "amount": "1 pinch",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.4016,
