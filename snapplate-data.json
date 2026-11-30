@@ -1,7 +1,89 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T04:24:39.250Z",
+  "updatedAt": "2026-11-30T04:34:59.797Z",
   "recipes": [
+    {
+      "name": "Mandya Style Onion Bonda",
+      "cuisine": "Karnataka",
+      "mealType": "Snack",
+      "isNonVeg": false,
+      "prepTime": "15 min",
+      "cookTime": "20 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "40g",
+        "fat": "15g",
+        "kcal": 310,
+        "protein": "8g"
+      },
+      "ingredients": [
+        {
+          "item": "medium onions, thinly sliced",
+          "amount": "3"
+        },
+        {
+          "item": "besan (gram flour)",
+          "amount": "1 cup"
+        },
+        {
+          "item": "rice flour",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "green chillies, finely chopped",
+          "amount": "3"
+        },
+        {
+          "item": "ginger, grated",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "curry leaves, chopped",
+          "amount": "10"
+        },
+        {
+          "item": "coriander leaves, chopped",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "cumin seeds",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "asafoetida (hing)",
+          "amount": "1 pinch"
+        },
+        {
+          "item": "salt",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "baking soda",
+          "amount": "1 pinch"
+        },
+        {
+          "item": "water, as needed",
+          "amount": "1/4 cup"
+        },
+        {
+          "item": "oil for deep frying",
+          "amount": "500 ml"
+        }
+      ],
+      "steps": [
+        "Mix 3 medium onions, thinly sliced with 1 tsp salt. Rest for about 10 minutes so the onions release their water, which will help bind the batter.",
+        "Add 1 cup besan, 1/4 cup rice flour, 3 green chillies, 1 tbsp ginger, 10 curry leaves, 3 tbsp coriander leaves, 1 tsp cumin seeds, 1 pinch asafoetida, and 1 pinch baking soda to the salted onions.",
+        "Mix everything together thoroughly with your hands, pressing lightly to incorporate the ingredients without extracting too much excess liquid.",
+        "Sprinkle 1/4 cup water a spoonful at a time only if needed, ensuring the batter remains thick, clumpy, and just holds the onions together without becoming runny.",
+        "Heat 500 ml oil for deep frying in a kadai on medium heat until a small drop of batter rises steadily to the top.",
+        "Drop small, rough clusters of the thick batter into the hot oil without overcrowding the pan.",
+        "Fry on medium heat for about 7 minutes, turning occasionally, until the bondas turn a deep golden brown and become very crisp.",
+        "Remove the bondas using a slotted spoon and drain excess oil on paper towels.",
+        "Serve hot garnished with chopped fresh coriander leaves, accompanied by coconut chutney and hot tea."
+      ],
+      "id": 1796013296949,
+      "favorite": false
+    },
     {
       "name": "Chicken Angara",
       "cuisine": "North Indian",
