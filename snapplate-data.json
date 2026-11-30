@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T04:35:57.271Z",
+  "updatedAt": "2026-11-30T07:21:46.390Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -4785,7 +4785,7 @@
       "prepTime": "5 min",
       "cookTime": "5 min",
       "servings": "6",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 35,
         "protein": "1g",
@@ -4858,7 +4858,7 @@
       "prepTime": "5 min",
       "cookTime": "2 min",
       "servings": "6",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 110,
         "protein": "1g",
@@ -4972,7 +4972,7 @@
       "prepTime": "10 min",
       "cookTime": "15 min",
       "servings": "8",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 25,
         "protein": "1g",
@@ -5029,7 +5029,7 @@
       "prepTime": "20 min",
       "cookTime": "15 min",
       "servings": "3",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 390,
         "protein": "32g",
@@ -5187,7 +5187,7 @@
       "prepTime": "20 min",
       "cookTime": "15 min",
       "servings": "3",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 430,
         "protein": "31g",
@@ -5276,7 +5276,7 @@
       "prepTime": "15 min",
       "cookTime": "15 min",
       "servings": "3",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 540,
         "protein": "29g",
@@ -5354,7 +5354,7 @@
       "prepTime": "15 min",
       "cookTime": "15 min",
       "servings": "4",
-      "favorite": true,
+      "favorite": false,
       "nutrition": {
         "kcal": 295,
         "protein": "7g",
