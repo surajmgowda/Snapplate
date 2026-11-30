@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T04:35:11.932Z",
+  "updatedAt": "2026-11-30T04:35:22.119Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -24992,21 +24992,21 @@
       "item": "medium onions, thinly sliced",
       "amount": "3",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.4624,
       "item": "besan (gram flour)",
       "amount": "1 cup",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.2417,
       "item": "rice flour",
       "amount": "1/4 cup",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.7695,
