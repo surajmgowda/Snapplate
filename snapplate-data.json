@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T04:35:36.400Z",
+  "updatedAt": "2026-11-30T04:35:41.136Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -25062,7 +25062,7 @@
       "item": "water, as needed",
       "amount": "1/4 cup",
       "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
+      "checked": true
     },
     {
       "id": 1796013309354.9417,
