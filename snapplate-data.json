@@ -1,7 +1,100 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-29T13:21:26.204Z",
+  "updatedAt": "2026-11-30T04:24:39.250Z",
   "recipes": [
+    {
+      "name": "Chicken Angara",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "20 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "10g",
+        "fat": "22g",
+        "kcal": 420,
+        "protein": "45g"
+      },
+      "ingredients": [
+        {
+          "item": "Chicken",
+          "amount": "500g"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Red/Kashmiri chilli powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Black pepper",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "Garam masala",
+          "amount": "0.5 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "Onion",
+          "amount": "1 medium"
+        },
+        {
+          "item": "Tomato",
+          "amount": "1 medium"
+        },
+        {
+          "item": "Dry red chillies",
+          "amount": "3-4"
+        },
+        {
+          "item": "Garlic",
+          "amount": "5-6 cloves"
+        },
+        {
+          "item": "Ginger",
+          "amount": "1-inch piece"
+        },
+        {
+          "item": "Oil",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Water",
+          "amount": "as needed"
+        },
+        {
+          "item": "Cream",
+          "amount": "2-3 tbsp"
+        },
+        {
+          "item": "Fresh coriander",
+          "amount": "as needed"
+        }
+      ],
+      "steps": [
+        "Combine the 500g chicken with 1 tbsp lemon juice, 1 tbsp ginger-garlic paste, 1 tsp red/Kashmiri chilli powder, 0.5 tsp black pepper, 0.5 tsp garam masala, and salt to taste. Mix well and let it marinate for 15-20 minutes.",
+        "In a pan, sauté 1 medium onion, 1 medium tomato, 3-4 dry red chillies, 5-6 garlic cloves, and a 1-inch piece of ginger until cooked completely, then cool slightly and blend into a smooth Angara masala paste.",
+        "Heat 2 tbsp oil in the pan on high flame, add the marinated chicken, and fry or sear until nicely browned on all sides.",
+        "Remove the seared chicken from the pan and set it aside.",
+        "Pour the prepared Angara masala paste into the same pan and bhuno (saute) on medium heat for 5-7 minutes until the raw smell disappears and the oil starts separating from the masala.",
+        "Add the cooked chicken back into the pan with the masala and mix well to coat the pieces thoroughly.",
+        "Pour in a little water if needed, cover the pan with a lid, and cook on low-medium heat until the chicken is completely tender and done.",
+        "Stir in 2-3 tbsp cream and fresh coriander, give it one final mix, and serve hot."
+      ],
+      "id": 1796012675650,
+      "favorite": false
+    },
     {
       "name": "Dragon Chicken",
       "cuisine": "North Indian",
