@@ -1,6 +1,6 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-11-30T07:22:54.729Z",
+  "updatedAt": "2026-12-01T04:53:54.836Z",
   "recipes": [
     {
       "name": "Mandya Style Onion Bonda",
@@ -24986,56 +24986,6 @@
       ]
     }
   ],
-  "groceryList": [
-    {
-      "id": 1796013354289.0388,
-      "item": "Tomato",
-      "amount": "1 pack / as needed",
-      "fromRecipe": "",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.7695,
-      "item": "green chillies, finely chopped",
-      "amount": "3",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.7144,
-      "item": "curry leaves, chopped",
-      "amount": "10",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.8486,
-      "item": "coriander leaves, chopped",
-      "amount": "3 tbsp",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.2856,
-      "item": "cumin seeds",
-      "amount": "1 tsp",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.892,
-      "item": "asafoetida (hing)",
-      "amount": "1 pinch",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    },
-    {
-      "id": 1796013309354.9417,
-      "item": "oil for deep frying",
-      "amount": "500 ml",
-      "fromRecipe": "Mandya Style Onion Bonda (4 srv)",
-      "checked": false
-    }
-  ],
+  "groceryList": [],
   "mealPlan": {}
 }
