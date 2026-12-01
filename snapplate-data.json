@@ -1,7 +1,270 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-01T04:53:54.836Z",
+  "updatedAt": "2026-12-01T05:02:57.759Z",
   "recipes": [
+    {
+      "id": 1796101374928,
+      "name": "Authentic South Indian Chicken Fry Piece Biryani",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "favorite": false,
+      "prepTime": "30 mins",
+      "cookTime": "45 mins",
+      "servings": "4 servings",
+      "nutrition": null,
+      "ingredients": [
+        {
+          "item": "Chicken (bone-in cut pieces)",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Basmati Rice",
+          "amount": "2 cups (400g)"
+        },
+        {
+          "item": "Yogurt (Curd)",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Ginger paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Garlic paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Kashmiri Red Chili Powder",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Turmeric powder",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Garam Masala powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Coriander powder",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Cornstarch",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Rice flour",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Vegetable Oil",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Ghee (Clarithied Butter)",
+          "amount": "2 tbsp"
+        },
+        {
+          "item": "Onions (thinly sliced)",
+          "amount": "2 large"
+        },
+        {
+          "item": "Green Chilies (slit lengthwise)",
+          "amount": "4 whole"
+        },
+        {
+          "item": "Fresh Mint Leaves (chopped)",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Fresh Coriander Leaves (chopped)",
+          "amount": "1/2 cup"
+        },
+        {
+          "item": "Bay Leaf",
+          "amount": "2 pieces"
+        },
+        {
+          "item": "Green Cardamom",
+          "amount": "4 pieces"
+        },
+        {
+          "item": "Cloves",
+          "amount": "4 pieces"
+        },
+        {
+          "item": "Cinnamon Stick",
+          "amount": "2 inch piece"
+        },
+        {
+          "item": "Star Anise",
+          "amount": "1 piece"
+        },
+        {
+          "item": "Shahi Jeera (Caraway Seeds)",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "2.5 tsp"
+        },
+        {
+          "item": "Saffron Strands (soaked in 2 tbsp warm milk)",
+          "amount": "1 pinch"
+        },
+        {
+          "item": "Water",
+          "amount": "6 cups"
+        }
+      ],
+      "steps": [
+        "Marinate the chicken: In a bowl, combine chicken pieces with yogurt, 1/2 tbsp ginger paste, 1/2 tbsp garlic paste, red chili powder, turmeric powder, 1/2 tbsp coriander powder, cumin powder, lemon juice, cornstarch, rice flour, and 1 tsp salt. Mix thoroughly and set aside to marinate for at least 30 minutes.",
+        "Rinse 2 cups of Basmati rice thoroughly under cold running water 3 to 4 times until the water runs clear. Soak the rice in ample water for 30 minutes, then drain completely.",
+        "Heat 1/2 cup oil in a deep frying pan over medium-high heat. Deep fry the marinated chicken pieces in batches for 8 to 10 minutes, flipping occasionally until crispy, dark red, and thoroughly cooked. Remove chicken onto paper towels and set aside.",
+        "In the same oil over medium heat, add thinly sliced onions and fry for 6 to 8 minutes until golden brown and crispy (birista). Drain half of the fried onions for final garnish, leaving the remaining onions and 2 tbsp oil in the pan.",
+        "Boil water for rice: In a large pot, bring 6 cups of water to a rolling boil over high heat. Add bay leaves, green cardamom, cloves, cinnamon stick, star anise, shahi jeera, 1.5 tsp salt, and 1 tsp oil.",
+        "Parboil the rice: Add the soaked basmati rice to the boiling spiced water. Cook on high heat uncovered for 6 to 7 minutes until the rice is 70% cooked (grains should be elongated and break easily when pressed, but still feel firm inside). Drain immediately using a colander.",
+        "Assembly layer 1: In a heavy-bottomed handi or biryani pot, add 1 tbsp melted ghee and 1 tbsp onion oil to the base. Spread half of the parboiled rice evenly over the bottom.",
+        "Assembly layer 2: Scatter the crispy fried chicken pieces evenly over the rice layer. Add slit green chilies, half of the chopped mint, half of the chopped coriander, half of the fried onions, and a pinch of garam masala.",
+        "Assembly layer 3: Cover with the remaining parboiled rice. Drizzle the soaked saffron milk and 1 tbsp ghee over the top layer. Garnish with the remaining mint, coriander, and crispy fried onions.",
+        "Dum Cooking: Cover the pot tightly with an airtight lid (or seal with aluminum foil before putting the lid on). Place the pot on low heat over a heavy tawa (flame tamer) for 15 minutes. Turn off the heat and let it rest sealed for 10 minutes before gently fluffing with a fork and serving hot with raita."
+      ]
+    },
+    {
+      "id": 1796101374387,
+      "name": "Fry Piece Chicken Biryani",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "favorite": false,
+      "prepTime": "30 minutes",
+      "cookTime": "45 minutes",
+      "servings": "4 servings",
+      "nutrition": null,
+      "ingredients": [
+        {
+          "item": "Chicken (bone-in, curry cut)",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Basmati Rice",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Yogurt (Dahi)",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "Ginger Paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Garlic Paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Red Chili Powder",
+          "amount": "2 teaspoons"
+        },
+        {
+          "item": "Turmeric Powder",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Garam Masala Powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Coriander Powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Cumin Powder",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Lemon Juice",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Salt",
+          "amount": "2 teaspoons"
+        },
+        {
+          "item": "Cooking Oil",
+          "amount": "4 tablespoons"
+        },
+        {
+          "item": "Ghee (Clarified Butter)",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Onions (thinly sliced)",
+          "amount": "2 large"
+        },
+        {
+          "item": "Green Chilies (slit)",
+          "amount": "4 units"
+        },
+        {
+          "item": "Mint Leaves (chopped)",
+          "amount": "0.25 cup"
+        },
+        {
+          "item": "Coriander Leaves (chopped)",
+          "amount": "0.25 cup"
+        },
+        {
+          "item": "Green Cardamom",
+          "amount": "4 pods"
+        },
+        {
+          "item": "Cloves",
+          "amount": "4 units"
+        },
+        {
+          "item": "Cinnamon Stick",
+          "amount": "1 inch piece"
+        },
+        {
+          "item": "Star Anise",
+          "amount": "1 unit"
+        },
+        {
+          "item": "Bay Leaf",
+          "amount": "1 unit"
+        },
+        {
+          "item": "Shahi Jeera (Caraway Seeds)",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Water",
+          "amount": "6 cups"
+        }
+      ],
+      "steps": [
+        "Marinate Chicken: In a large bowl, combine chicken with yogurt, ginger paste, garlic paste, 1.5 teaspoons red chili powder, turmeric powder, coriander powder, cumin powder, 0.5 teaspoon garam masala powder, lemon juice, and 1 teaspoon salt. Mix well and let rest for 30 minutes.",
+        "Soak Rice: Rinse basmati rice under cold water 3 to 4 times until the water runs clear. Soak the rice in ample water for 30 minutes, then drain completely.",
+        "Fry Onions: Heat oil in a deep skillet over medium-high heat. Add sliced onions and fry for 8 to 10 minutes until dark golden brown and crisp. Remove half of the fried onions for garnish.",
+        "Cook Fry Piece Chicken: In the same skillet with remaining fried onions, add the marinated chicken. Stir-fry on high heat for 5 minutes until chicken seals. Cover and cook on medium heat for 12 to 15 minutes until tender, dry, and coated with dark masala glaze. Sprinkle remaining 0.5 teaspoon chili powder and set aside.",
+        "Boil Water for Rice: In a large pot, bring 6 cups of water to a rolling boil over high heat. Add green cardamom, cloves, cinnamon stick, star anise, bay leaf, shahi jeera, and 1 teaspoon salt.",
+        "Par-cook Rice: Add drained basmati rice to the boiling spiced water. Cook on medium-high heat for 5 to 6 minutes until the rice is 70 percent cooked (grain breaks easily but has a firm core). Drain the rice completely.",
+        "Layer Biryani: In a heavy-bottomed pot, spread half of the cooked rice at the bottom. Layer all the spicy fried chicken pieces over the rice. Top with chopped mint leaves, coriander leaves, slit green chilies, reserved fried onions, and remaining rice. Drizzle ghee over the top layer.",
+        "Dum Cooking: Cover the pot tightly with foil and place a tight-fitting lid. Cook on very low heat (dum) for 12 to 15 minutes until steam builds up thoroughly.",
+        "Rest and Serve: Turn off heat and let the pot rest unopened for 10 minutes. Gently fluff the rice layers with a fork to blend the spiced fried chicken pieces without breaking the grains. Garnish with fresh cilantro and serve hot."
+      ]
+    },
     {
       "name": "Mandya Style Onion Bonda",
       "cuisine": "Karnataka",
