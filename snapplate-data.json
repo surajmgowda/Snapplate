@@ -1,7 +1,106 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-01T05:04:52.837Z",
+  "updatedAt": "2026-12-02T03:50:52.590Z",
   "recipes": [
+    {
+      "name": "Afghani Green Chicken",
+      "cuisine": "North Indian",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "prepTime": "20 min",
+      "cookTime": "20 min",
+      "servings": "3",
+      "nutrition": {
+        "carbs": "12g",
+        "fat": "28g",
+        "kcal": 440,
+        "protein": "35g"
+      },
+      "ingredients": [
+        {
+          "item": "Bone-in skinless chicken thighs",
+          "amount": "500 g"
+        },
+        {
+          "item": "Fresh coriander leaves",
+          "amount": "1.25 handfuls"
+        },
+        {
+          "item": "Fresh mint leaves",
+          "amount": "1 handful"
+        },
+        {
+          "item": "Green chillies",
+          "amount": "2"
+        },
+        {
+          "item": "Onion",
+          "amount": "1"
+        },
+        {
+          "item": "Lime juice",
+          "amount": "10 ml"
+        },
+        {
+          "item": "Cashews",
+          "amount": "8"
+        },
+        {
+          "item": "Water",
+          "amount": "200 ml"
+        },
+        {
+          "item": "Fresh cream",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Yogurt",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Ginger garlic paste",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Fried onion",
+          "amount": "1"
+        },
+        {
+          "item": "Salt",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Garam masala",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Black pepper powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Kasuri methi",
+          "amount": "1.5 tsp"
+        },
+        {
+          "item": "Ghee",
+          "amount": "2 tbsp"
+        }
+      ],
+      "steps": [
+        "Add 1 handful fresh coriander leaves, 1 handful fresh mint leaves, 2 green chillies, 1 onion, 10ml lime juice, 8 cashews, and 200ml water into a blender.",
+        "Blend everything until a smooth green paste forms.",
+        "In a large mixing bowl, combine 500g bone-in skinless chicken thighs with the prepared green paste.",
+        "Add 3 tbsp fresh cream, 1 tbsp yogurt, 1 tsp ginger garlic paste, 1 crushed fried onion, 1 tsp salt, 1 tsp garam masala, 1 tsp black pepper, and 1 tsp kasuri methi.",
+        "Mix thoroughly until all chicken pieces are evenly coated, then cover and marinate for 15 minutes.",
+        "Heat 2 tbsp ghee in a pan over medium heat.",
+        "Add only the marinated chicken pieces to the pan, leaving the extra marinade liquid in the bowl.",
+        "Fry the chicken pieces on medium heat for 12 minutes, flipping occasionally until nicely browned and golden.",
+        "Pour in all the remaining marinade from the bowl, then sprinkle 1/2 tsp kasuri methi and 1/4 handful chopped fresh coriander leaves over top.",
+        "Stir well and cook on medium-low heat for another 5 minutes until chicken is tender, cooked through, and oil separates before serving hot."
+      ],
+      "id": 1796183449138,
+      "favorite": false
+    },
     {
       "id": 1796101374928,
       "name": "Authentic South Indian Chicken Fry Piece Biryani",
