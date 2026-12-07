@@ -1,7 +1,98 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-06T07:10:28.554Z",
+  "updatedAt": "2026-12-07T09:13:31.673Z",
   "recipes": [
+    {
+      "id": 1796634808662,
+      "name": "Pudina Chicken Kebab",
+      "cuisine": "Everyday",
+      "mealType": "Dinner",
+      "isNonVeg": true,
+      "favorite": false,
+      "prepTime": "55 minutes",
+      "cookTime": "15 minutes",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "6 grams",
+        "fat": "14 grams",
+        "kcal": 280,
+        "protein": "32 grams"
+      },
+      "ingredients": [
+        {
+          "item": "Boneless chicken thighs",
+          "amount": "500 grams"
+        },
+        {
+          "item": "Fresh mint leaves",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Fresh cilantro leaves",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "Green chili peppers",
+          "amount": "2 pieces"
+        },
+        {
+          "item": "Ginger paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Garlic paste",
+          "amount": "1 tablespoon"
+        },
+        {
+          "item": "Thick plain yogurt",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "Lemon juice",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Garam masala powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Coriander powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Cumin powder",
+          "amount": "0.5 teaspoon"
+        },
+        {
+          "item": "Chaat masala powder",
+          "amount": "1 teaspoon"
+        },
+        {
+          "item": "Salt",
+          "amount": "1.5 teaspoons"
+        },
+        {
+          "item": "Mustard oil",
+          "amount": "2 tablespoons"
+        },
+        {
+          "item": "Butter",
+          "amount": "1 tablespoon"
+        }
+      ],
+      "steps": [
+        "Rinse 500 grams of boneless chicken thighs thoroughly under cold water and pat them completely dry with paper towels. Cut the chicken into uniform 1.5-inch bite-sized cubes and place them in a large mixing bowl.",
+        "In a small blender jar, add 1 cup of fresh mint leaves, 0.5 cup of fresh cilantro leaves, and 2 green chili peppers. Blend into a smooth, vibrant green paste without adding extra water, then pour this paste directly over the chicken pieces.",
+        "Add 1 tablespoon of ginger paste, 1 tablespoon of garlic paste, 0.5 cup of thick plain yogurt, and 2 tablespoons of lemon juice to the mixing bowl with the chicken.",
+        "Measure and sprinkle 1 teaspoon of garam masala powder, 1 teaspoon of coriander powder, 0.5 teaspoon of cumin powder, 1 teaspoon of chaat masala powder, and 1.5 teaspoons of salt over the mixture.",
+        "Pour 2 tablespoons of mustard oil over the ingredients. Using clean hands or a spatula, thoroughly mix everything together until every piece of chicken is evenly coated in the green marinade.",
+        "Cover the mixing bowl tightly with plastic wrap and place it in the refrigerator to marinate for a minimum of 45 minutes, or up to 2 hours for deeper flavor absorption.",
+        "Thread the marinated chicken pieces onto soaked wooden skewers or metal skewers, leaving a tiny space between each piece to ensure even cooking.",
+        "Heat a heavy-bottomed grill pan over medium-high heat for 3 minutes, then brush it lightly with oil. Place the skewers on the hot pan and cook for 4 minutes on medium heat without moving them until a dark, charred crust forms on the bottom.",
+        "Flip the skewers, reduce the heat to medium-low, brush the chicken with 1 tablespoon of melted butter, and cook for another 5 minutes until the chicken is thoroughly opaque and fully cooked through.",
+        "Remove the skewers from the heat, sprinkle a pinch of chaat masala over the top, garnish with fresh mint leaves and lemon wedges, and serve hot."
+      ]
+    },
     {
       "name": "Chicken Jollof Rice",
       "cuisine": "Everyday",
