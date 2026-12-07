@@ -1,10 +1,10 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-07T09:27:41.895Z",
+  "updatedAt": "2026-12-07T09:28:07.900Z",
   "recipes": [
     {
       "name": "One-Pot Green Masala Chicken Pulao",
-      "cuisine": "North Indian",
+      "cuisine": "Karnataka",
       "mealType": "Lunch",
       "isNonVeg": true,
       "prepTime": "15 min",
