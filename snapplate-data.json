@@ -1,7 +1,136 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-07T09:23:14.108Z",
+  "updatedAt": "2026-12-07T09:27:41.895Z",
   "recipes": [
+    {
+      "name": "One-Pot Green Masala Chicken Pulao",
+      "cuisine": "North Indian",
+      "mealType": "Lunch",
+      "isNonVeg": true,
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "45g",
+        "fat": "14g",
+        "kcal": 450,
+        "protein": "30g"
+      },
+      "ingredients": [
+        {
+          "item": "Bone-in chicken",
+          "amount": "500g"
+        },
+        {
+          "item": "Basmati rice, soaked for 20 minutes",
+          "amount": "2 cups"
+        },
+        {
+          "item": "Water",
+          "amount": "3.5 cups"
+        },
+        {
+          "item": "Large onions, sliced",
+          "amount": "2"
+        },
+        {
+          "item": "Large tomato, sliced",
+          "amount": "1"
+        },
+        {
+          "item": "Whisked curd",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Oil or ghee",
+          "amount": "3 tbsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "Kasuri methi",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Fresh coriander",
+          "amount": "0.5 cup"
+        },
+        {
+          "item": "Garlic cloves",
+          "amount": "20"
+        },
+        {
+          "item": "Green chillies",
+          "amount": "4"
+        },
+        {
+          "item": "Ginger",
+          "amount": "1-inch"
+        },
+        {
+          "item": "Bay leaves",
+          "amount": "3"
+        },
+        {
+          "item": "Cloves",
+          "amount": "2"
+        },
+        {
+          "item": "Peppercorns",
+          "amount": "6"
+        },
+        {
+          "item": "Star anise",
+          "amount": "1"
+        },
+        {
+          "item": "Cardamoms",
+          "amount": "4"
+        },
+        {
+          "item": "Cinnamon",
+          "amount": "1-inch"
+        },
+        {
+          "item": "Cumin seeds",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Coriander powder",
+          "amount": "1.5 tbsp"
+        },
+        {
+          "item": "Cumin powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Turmeric powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Kashmiri chilli powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Biryani masala",
+          "amount": "1 tbsp"
+        }
+      ],
+      "steps": [
+        "Blend together 20 garlic cloves, 4 green chillies, 1-inch ginger, and a handful of fresh coriander with a little water to make a smooth green masala paste.",
+        "Heat 3 tbsp of oil or ghee in a pressure cooker on medium heat. Add the whole spices (bay leaves, cloves, peppercorns, star anise, cardamoms, cinnamon, and cumin seeds) and let them splutter for 30 seconds.",
+        "Add the sliced onions to the cooker and sauté on medium heat until golden brown.",
+        "Add the prepared green masala, sliced tomato, coriander powder, cumin powder, turmeric, Kashmiri chilli powder, and biryani masala. Cook on medium-low heat until the raw smell disappears and oil separates from the masala, adding a splash of hot water if it sticks.",
+        "Add the whisked curd and bone-in chicken. Mix well and cook on medium heat for 2-3 minutes, then cover with a lid and cook on low heat for 5-6 minutes until the chicken starts turning opaque.",
+        "Add the soaked and drained basmati rice and gently mix to avoid breaking the grains. Pour in 3.5 cups of water and add salt to taste.",
+        "Secure the pressure cooker lid and cook on high heat for 2 whistles. Turn off the heat and allow natural pressure release completely.",
+        "Open the lid, sprinkle kasuri methi and fresh coriander on top as garnish, fluff gently with a fork, and serve hot with raita."
+      ],
+      "id": 1796635658611,
+      "favorite": false
+    },
     {
       "id": 1796634808662,
       "name": "Pudina Chicken Kebab",
