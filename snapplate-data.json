@@ -1,7 +1,113 @@
 {
   "app": "SnapPlate",
-  "updatedAt": "2026-12-07T09:28:14.059Z",
+  "updatedAt": "2026-12-08T06:16:45.017Z",
   "recipes": [
+    {
+      "name": "Chicken Pulao",
+      "cuisine": "Everyday",
+      "mealType": "Lunch",
+      "isNonVeg": true,
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "servings": "4",
+      "nutrition": {
+        "carbs": "52g",
+        "fat": "14g",
+        "kcal": 460,
+        "protein": "28g"
+      },
+      "ingredients": [
+        {
+          "item": "Basmati rice",
+          "amount": "2.5 cups"
+        },
+        {
+          "item": "Chicken",
+          "amount": "500g"
+        },
+        {
+          "item": "Yogurt",
+          "amount": "1 cup"
+        },
+        {
+          "item": "Chilli flakes",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Chilli powder",
+          "amount": "1 tsp"
+        },
+        {
+          "item": "Pepper powder",
+          "amount": "1/2 tsp"
+        },
+        {
+          "item": "Salt",
+          "amount": "to taste"
+        },
+        {
+          "item": "Coconut oil",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Sunflower oil",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Cinnamon",
+          "amount": "1 inch stick"
+        },
+        {
+          "item": "Green cardamom",
+          "amount": "3 pods"
+        },
+        {
+          "item": "Cloves",
+          "amount": "4 pods"
+        },
+        {
+          "item": "Bay leaf",
+          "amount": "1"
+        },
+        {
+          "item": "Ginger-garlic paste",
+          "amount": "1 tbsp"
+        },
+        {
+          "item": "Onions",
+          "amount": "2, thinly sliced"
+        },
+        {
+          "item": "Green chillies",
+          "amount": "2-3"
+        },
+        {
+          "item": "Fresh coriander leaves",
+          "amount": "1/2 cup, chopped"
+        },
+        {
+          "item": "Lemons",
+          "amount": "2"
+        },
+        {
+          "item": "Water",
+          "amount": "4 cups"
+        }
+      ],
+      "steps": [
+        "Wash 2.5 cups of basmati rice thoroughly until water runs clear, then soak in water for 20 minutes before draining.",
+        "In a mixing bowl, combine 1 cup yogurt, chilli flakes, chilli powder, pepper powder, and salt to taste; set aside.",
+        "Heat coconut oil and sunflower oil together in a large heavy-bottomed pot over medium heat, then add cinnamon, cardamom, cloves, and bay leaf, sautéing until fragrant.",
+        "Add 1 tbsp ginger-garlic paste and sauté for 1-2 minutes until raw smell dissipates, then add sliced onions and cook until soft and lightly golden.",
+        "Add chicken pieces along with a pinch of salt, mixing well and cooking on medium heat for 5 minutes until sealed.",
+        "Stir in the prepared spiced yogurt mixture thoroughly and cook until oil begins to separate around the edges.",
+        "Pour in 4 cups of water and juice of 1 lemon, bringing the mixture to a rolling boil over high heat.",
+        "Gently mix in the soaked basmati rice, reduce to medium heat, and cook uncovered until water is almost entirely absorbed.",
+        "Garnish top with green chillies and fresh coriander leaves, drizzle remaining lemon juice, then cover with a tight lid and let steam on low heat for 8 minutes before resting covered for 5 minutes."
+      ],
+      "id": 1796710601269,
+      "favorite": false
+    },
     {
       "name": "One-Pot Green Masala Chicken Pulao",
       "cuisine": "Karnataka",
